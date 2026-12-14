@@ -47,6 +47,11 @@ The full template is in deploy-vps.md, step 4. What matters:
 - [ ] A test walkthrough request arrives at support@acceleret.com.
 - [ ] Google Analytics: after the deploy that adds it, open the site and check the visit
       shows in GA4 Realtime. The ID `G-2DC6HJSYCP` is in `src/app/(site)/layout.tsx`.
+- [ ] Google Search Console: each owner clicks **Verify** once their tag is live (both tokens
+      are in `src/app/(site)/layout.tsx`), then submits `https://acceleret.com/sitemap.xml`
+      under Sitemaps.
+- [ ] After the on-page SEO deploy: paste the home page, /services and one case study into
+      Google's Rich Results Test and confirm the structured data is read without errors.
 - [x] Home, a case study, the blog and an unknown URL ("This page isn't on the map.")
       checked on phone and desktop.
 - [x] Nightly backup systemd timer active, saving private database/media/contact archives

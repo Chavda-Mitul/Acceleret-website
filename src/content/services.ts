@@ -2,6 +2,9 @@
  * The six services. Copy is from the brief (§4 Home section 3 and Services).
  * - `id` is the anchor on /services (e.g. /services#crm)
  * - `short` is the one-liner used on Home
+ * - `caseTags` are the case-study tags (/admin → Case studies → Tags) that mean
+ *   this service. A case study carrying one links to the service, and the service
+ *   links back to it (src/lib/work.ts). Matching ignores capitals.
  */
 
 export type ServiceId = "crm" | "erp" | "automation" | "ai" | "portals" | "integrations";
@@ -13,6 +16,7 @@ export type Service = {
   body: string;
   typicalFor: string;
   examples: string[];
+  caseTags: string[];
 };
 
 export const servicesIntro =
@@ -30,6 +34,7 @@ export const services: Service[] = [
       "Quotation and follow-up tracking",
       "Customer history visible to everyone who needs it",
     ],
+    caseTags: ["CRM"],
   },
   {
     id: "erp",
@@ -38,6 +43,7 @@ export const services: Service[] = [
     body: "Operations, inventory, purchasing, billing and reporting connected, so the numbers in the report are the numbers on the floor.",
     typicalFor: "Businesses that have outgrown Tally-plus-Excel.",
     examples: ["Order-to-invoice flow", "Stock and purchase tracking", "Owner dashboards"],
+    caseTags: ["ERP"],
   },
   {
     id: "automation",
@@ -50,6 +56,7 @@ export const services: Service[] = [
       "Document generation",
       "Approvals that move without chasing",
     ],
+    caseTags: ["Automation", "Workflow automation"],
   },
   {
     id: "ai",
@@ -58,6 +65,7 @@ export const services: Service[] = [
     body: "AI inside the systems above, used where it removes work: drafting replies, classifying enquiries, summarising, extracting data from documents. We don't add AI for the label.",
     typicalFor: "Teams drowning in repetitive communication or paperwork.",
     examples: ["Enquiry triage", "Document reading", "Draft responses for review"],
+    caseTags: ["AI"],
   },
   {
     id: "portals",
@@ -66,6 +74,7 @@ export const services: Service[] = [
     body: "Portals and apps for the people outside your office: customers checking status, vendors submitting documents, field teams reporting from site.",
     typicalFor: "Businesses answering the same “where is my…” question all day.",
     examples: ["Customer status portal", "Vendor onboarding app", "Field-team reporting app"],
+    caseTags: ["Mobile app", "Web app", "Website", "Portal", "Platform", "eCommerce"],
   },
   {
     id: "integrations",
@@ -79,5 +88,12 @@ export const services: Service[] = [
       "Supplier and partner APIs",
       "Accounting software",
     ],
+    caseTags: ["Integration", "Integrations"],
   },
 ];
+
+/** The services a case study's tags name. Capitals and stray spaces don't matter. */
+export function servicesForTags(tags: readonly string[] | null | undefined): Service[] {
+  const named = new Set((tags ?? []).map((t) => t.trim().toLowerCase()));
+  return services.filter((s) => s.caseTags.some((t) => named.has(t.toLowerCase())));
+}

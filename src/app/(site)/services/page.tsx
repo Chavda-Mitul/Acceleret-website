@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { baseOpenGraph, seo } from "@/content/seo";
 import { services, servicesIntro } from "@/content/services";
+import { caseStudyFor, getCaseStudies } from "@/lib/work";
+import { breadcrumbJsonLd, servicesJsonLd } from "@/lib/schema";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
+import { JsonLd } from "@/components/JsonLd";
 import { ServiceIndex } from "@/components/services/ServiceIndex";
 import { ServiceDiagram } from "@/components/diagrams/ServiceDiagram";
 import { Spine } from "@/components/motion/Spine";
@@ -24,9 +28,14 @@ const [introHead, introRest] = (() => {
   return [servicesIntro.slice(0, i + 1), servicesIntro.slice(i + 2)];
 })();
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const caseStudies = await getCaseStudies();
+  // Each service with a published case study tagged as it, where there is one.
+  const sections = services.map((s) => ({ s, example: caseStudyFor(s, caseStudies) }));
   return (
     <>
+      <JsonLd data={servicesJsonLd()} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services" }])} />
       <PageHero title={introHead} lead={introRest} note="six of them, below" />
 
       <div className="services-body">
@@ -37,7 +46,7 @@ export default function ServicesPage() {
           </aside>
 
           <div className="services-body__list">
-            {services.map((s, i) => (
+            {sections.map(({ s, example }, i) => (
               <section
                 key={s.id}
                 id={s.id}
@@ -53,12 +62,24 @@ export default function ServicesPage() {
                     <span className="svc-section__typical-label">Typical for</span>{" "}
                     {s.typicalFor.charAt(0).toLowerCase() + s.typicalFor.slice(1)}
                   </p>
-                  <h3 className="svc-section__examples-title">for example</h3>
+                  {/* Six headings can't all read "for example": each names its service to
+                      screen readers and search engines, as the stage headings do on /how-we-work. */}
+                  <h3 className="svc-section__examples-title">
+                    <span className="sr-only">{s.title}, </span>for example
+                  </h3>
                   <Reveal as="ul" className="svc-section__examples" stagger>
                     {s.examples.map((e) => (
                       <li key={e}>{e}</li>
                     ))}
                   </Reveal>
+                  {example ? (
+                    <p className="svc-section__case">
+                      <span className="svc-section__typical-label">In practice</span>{" "}
+                      <Link href={`/case-studies/${example.slug}`} className="link">
+                        {example.title}
+                      </Link>
+                    </p>
+                  ) : null}
                 </div>
                 <Parallax amount={6}>
                   <SketchSolid className="svc-section__figure" threshold={0.3} seed={s.id.length * 13}>

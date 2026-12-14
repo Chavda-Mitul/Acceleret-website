@@ -154,6 +154,9 @@
   grid-column: 2;
   grid-row: 2 / span 2;
 }
+.svc-section--2 .svc-section__case {
+  grid-column: 2;
+}
 .svc-section--2 .svc-section__figure {
   max-width: 760px;
 }
@@ -216,6 +219,11 @@
   background: #fff;
   border: 2px solid var(--electric);
 }
+/* "In practice": the case study where this service was built, under its examples */
+.svc-section__case {
+  margin-top: 1.5rem;
+  color: var(--ink-2);
+}
 .svc-section__figure {
   padding: 5%;
   border-radius: 26px;
@@ -242,7 +250,8 @@
     order: 0;
   }
   .svc-section--2 .svc-section__examples-title,
-  .svc-section--2 .svc-section__examples {
+  .svc-section--2 .svc-section__examples,
+  .svc-section--2 .svc-section__case {
     grid-column: 1;
     grid-row: auto;
   }
@@ -623,6 +632,9 @@
 .case__stack-label {
   color: var(--ink-3);
 }
+.case__services {
+  margin-top: 0.5rem;
+}
 .case__outcomes {
   list-style: none;
   margin: 1rem 0 0;
@@ -668,6 +680,39 @@
 .case__quote figcaption {
   margin-top: 1rem;
   color: var(--ink-2);
+}
+/* More case studies, under this one: the same shape as "Keep reading" on an article.
+   Three across, and each card stacked (cover, title, result, Read) as it is on a phone. */
+.case__more {
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+}
+.case__more-title {
+  font-family: var(--font-hand);
+  color: var(--deep);
+  letter-spacing: 0;
+}
+.case__more-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+.case__more-list .work-card {
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "cover" "head" "flow";
+  align-content: start;
+  gap: 1rem;
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+}
+.case__more-list .work-card__title {
+  padding-right: 0;
+}
+.case__more-list .work-card__read {
+  position: static;
+  justify-self: start;
 }
 @media (max-width: 699px) {
   .case__features,

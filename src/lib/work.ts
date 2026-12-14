@@ -4,6 +4,7 @@ import { getPayload, type Where } from "payload";
 import config from "@payload-config";
 import type { CaseStudy } from "@/payload-types";
 import { WORK_TAG } from "@/collections/revalidate";
+import { servicesForTags, type Service } from "@/content/services";
 import { mediaOf } from "@/lib/blog";
 
 /*
@@ -34,6 +35,28 @@ export async function getCaseStudies(): Promise<CaseStudy[]> {
 
 export async function getCaseStudy(slug: string): Promise<CaseStudy | null> {
   return (await getCaseStudies()).find((c) => c.slug === slug) ?? null;
+}
+
+/* ---------------------------------------------------------------- links between pages
+   Case studies and services point at each other through tags, and case studies at
+   one another, so no page is a dead end for a reader or a search engine. */
+
+/** The services a case study is an example of: those whose `caseTags` include one of its tags. */
+export function servicesOf(study: Pick<CaseStudy, "tags">): Service[] {
+  return servicesForTags(study.tags);
+}
+
+/** The first case study, in /admin order, that is an example of this service. */
+export function caseStudyFor(service: Service, studies: CaseStudy[]): CaseStudy | null {
+  return studies.find((c) => servicesOf(c).some((s) => s.id === service.id)) ?? null;
+}
+
+/** Up to three other case studies: those sharing a tag first, then the rest in /admin order. */
+export async function relatedCaseStudies(study: CaseStudy, limit = 3): Promise<CaseStudy[]> {
+  const others = (await getCaseStudies()).filter((c) => c.id !== study.id);
+  const tags = new Set((study.tags ?? []).map((t) => t.trim().toLowerCase()));
+  const shares = (c: CaseStudy) => (c.tags ?? []).some((t) => tags.has(t.trim().toLowerCase()));
+  return [...others.filter(shares), ...others.filter((c) => !shares(c))].slice(0, limit);
 }
 
 /** The cover as a resolved image, or null when none is set. */

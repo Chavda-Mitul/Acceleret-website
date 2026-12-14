@@ -127,7 +127,11 @@ export const CaseStudies: CollectionConfig = {
       name: "tags",
       type: "text",
       hasMany: true,
-      admin: { position: "sidebar", description: 'Industry and kind of software ("Real estate", "CRM"). Press Enter after each.' },
+      admin: {
+        position: "sidebar",
+        description:
+          'Industry and kind of software ("Real estate", "CRM"). Press Enter after each. CRM, ERP, Automation, AI, Mobile app, Website, Portal, Platform, eCommerce and Integrations also link the case study to that service on /services, and back.',
+      },
     },
     {
       name: "techStack",

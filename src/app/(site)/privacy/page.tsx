@@ -4,6 +4,8 @@ import { site } from "@/content/site";
 import { PageHero } from "@/components/PageHero";
 import { Spine } from "@/components/motion/Spine";
 import { SplitHeading } from "@/components/motion/SplitHeading";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: seo.privacy.title,
@@ -26,6 +28,7 @@ export default function PrivacyPage() {
   const email = site.contact.email;
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Privacy", path: "/privacy" }])} />
       <PageHero title="Privacy" lead="What happens to the details you send us. Short and plain." />
       <section className="section privacy">
         <Spine />

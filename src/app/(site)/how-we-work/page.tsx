@@ -10,6 +10,8 @@ import { InView } from "@/components/motion/InView";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { Note } from "@/components/Note";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: seo.howWeWork.title,
@@ -34,6 +36,7 @@ const [introHead, introRest] = (() => {
 export default function HowWeWorkPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "How we work", path: "/how-we-work" }])} />
       <PageHero title={introHead} lead={introRest} note="before a line of code is written">
         <ol className="stage-strip" aria-label="The four stages">
           {stages.map((s) => (

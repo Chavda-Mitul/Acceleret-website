@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Fragment, Suspense } from "react";
 import { notFound } from "next/navigation";
-import { baseOpenGraph } from "@/content/seo";
-import { caseShareImage, coverOf, getCaseStudies, getCaseStudy } from "@/lib/work";
+import type { CaseStudy } from "@/payload-types";
+import { site } from "@/content/site";
+import { baseOpenGraph, caseStudyTitle } from "@/content/seo";
+import { caseShareImage, coverOf, getCaseStudies, getCaseStudy, relatedCaseStudies, servicesOf } from "@/lib/work";
 import { CtaBand } from "@/components/CtaBand";
+import { WorkCard } from "@/components/work/WorkCard";
 import { Spine } from "@/components/motion/Spine";
 import { InView } from "@/components/motion/InView";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/schema";
+import { breadcrumbJsonLd, caseStudyJsonLd } from "@/lib/schema";
+
+/** What search engines show under the title: the SEO tab's description, else the client and the result. */
+const descriptionOf = (c: CaseStudy) => c.meta?.description || `${c.client}: ${c.result}`;
 
 /* Cache Components needs at least one param to prerender; with no case studies yet, a placeholder 404s.
    Case studies published later render on their first visit and are cached from then on. */
@@ -24,8 +30,8 @@ export async function generateMetadata(props: PageProps<"/case-studies/[slug]">)
   const { slug } = await props.params;
   const c = await getCaseStudy(slug);
   if (!c) return {};
-  const title = c.meta?.title || `${c.title} | Case studies | Acceleret`;
-  const description = c.meta?.description || `${c.client}: ${c.result}`;
+  const title = c.meta?.title || caseStudyTitle(c);
+  const description = descriptionOf(c);
   return {
     title,
     description,
@@ -92,9 +98,23 @@ async function CaseBody({ params }: { params: PageProps<"/case-studies/[slug]">[
   const c = await getCaseStudy(slug);
   if (!c) notFound();
   const cover = coverOf(c);
+  const share = caseShareImage(c).url;
+  const itsServices = servicesOf(c);
+  const related = await relatedCaseStudies(c);
 
   return (
     <>
+      <JsonLd
+        data={caseStudyJsonLd({
+          title: c.title,
+          description: descriptionOf(c),
+          path: `/case-studies/${c.slug}`,
+          publishedAt: c.createdAt,
+          modifiedAt: c.updatedAt,
+          image: share.startsWith("/") ? `${site.url}${share}` : share,
+          tags: c.tags,
+        })}
+      />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Case studies", path: "/case-studies" },
@@ -145,6 +165,20 @@ async function CaseBody({ params }: { params: PageProps<"/case-studies/[slug]">[
               <span className="case__stack-label">Built with</span> {c.techStack.join(", ")}
             </p>
           ) : null}
+          {/* The services this is an example of (matched by tag), each linking to its section. */}
+          {itsServices.length ? (
+            <p className="case__stack case__services">
+              <span className="case__stack-label">More on</span>{" "}
+              {itsServices.map((s, i) => (
+                <Fragment key={s.id}>
+                  {i ? ", " : null}
+                  <Link href={`/services#${s.id}`} className="link">
+                    {s.title}
+                  </Link>
+                </Fragment>
+              ))}
+            </p>
+          ) : null}
         </li>
         <li className="case__part" data-kind="changed">
           <SplitHeading className="case__label" sketch>What changed</SplitHeading>
@@ -166,6 +200,19 @@ async function CaseBody({ params }: { params: PageProps<"/case-studies/[slug]">[
           </blockquote>
           <figcaption>{[c.quote.name, c.quote.role, c.client].filter(Boolean).join(", ")}</figcaption>
         </figure>
+      ) : null}
+
+      {related.length ? (
+        <section className="case__more" aria-labelledby="more-title">
+          <SplitHeading id="more-title" className="t-h3 case__more-title" sketch>
+            More case studies
+          </SplitHeading>
+          <div className="case__more-list">
+            {related.map((r, i) => (
+              <WorkCard key={r.slug} study={r} index={i} compact />
+            ))}
+          </div>
+        </section>
       ) : null}
     </>
   );

@@ -5,6 +5,8 @@ import { mergerLine } from "@/content/team";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 import { Team } from "@/components/team/Team";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, teamJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: seo.team.title,
@@ -21,6 +23,8 @@ export default function TeamPage() {
   ) : undefined;
   return (
     <>
+      <JsonLd data={teamJsonLd()} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Who we are", path: "/team" }])} />
       <PageHero title="Who we are" lead={lead} note="built in Surat" />
       <Team />
       <CtaBand />

@@ -4,7 +4,7 @@ import { site, addressText, phoneHref, whatsappHref } from "@/content/site";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { JsonLd } from "@/components/JsonLd";
-import { localBusinessJsonLd } from "@/lib/schema";
+import { breadcrumbJsonLd, localBusinessJsonLd } from "@/lib/schema";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -32,6 +32,7 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={localBusinessJsonLd()} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])} />
       <PageHero title={site.ctaBand.heading} lead={site.ctaBand.sub} note="the form takes a minute" />
 
       <section className="contact" aria-label="Book a walkthrough">
