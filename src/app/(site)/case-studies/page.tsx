@@ -6,6 +6,8 @@ import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 import { WorkCard } from "@/components/work/WorkCard";
 import { Spine } from "@/components/motion/Spine";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, caseStudyListJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: seo.work.title,
@@ -18,6 +20,8 @@ export default async function WorkPage() {
   const caseStudies = await getCaseStudies();
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Case studies", path: "/case-studies" }])} />
+      {caseStudies.length ? <JsonLd data={caseStudyListJsonLd(caseStudies)} /> : null}
       <PageHero title={workIntro} note="problem, what we built, what changed" />
       <section className="section work-list" aria-label="Case studies">
         <Spine />

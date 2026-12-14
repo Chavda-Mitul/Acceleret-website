@@ -94,7 +94,10 @@ at `/case-studies/<slug>` and a card on `/case-studies`; the first three also ap
 page. They save, publish, unpublish and keep versions just like articles.
 
 - **Title, Client, Result**: the heading, the line above it, and the one-line outcome under it.
-  The result is also the search description if the SEO tab is left empty.
+  If the SEO tab is left empty, the result is also the search description, and the search title is
+  built from the title: "Title: Client case study | Acceleret" when that fits in 60 characters,
+  a shorter form when it doesn't. For a title people would search for ("Real estate CRM case
+  study"), write a **Meta title** in the SEO tab.
 - **Cover image**: shown on the card and at the top of the page. Wide pictures work best.
 - **Summary**: the card on `/case-studies`, one sentence each for the problem, what we built and
   what changed.
@@ -106,3 +109,8 @@ page. They save, publish, unpublish and keep versions just like articles.
 - **Order** (sidebar): lower numbers come first. The three lowest are the ones on the home page.
 - **Tags** and **Tech stack** (sidebar): tags show next to the client name, the stack as a
   "Built with" line.
+- **Tags also link pages together.** A tag that names a service (CRM, ERP, Automation, AI,
+  Mobile app, Website, Portal, Platform, eCommerce, Integrations) adds a "More on …" link from
+  the case study to that service, and an "In practice" link from the service back to the first
+  case study carrying the tag. Each case study also ends with three others, those sharing a tag
+  first. The list of tags is `caseTags` in `src/content/services.ts`.

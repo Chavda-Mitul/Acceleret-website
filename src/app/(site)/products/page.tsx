@@ -12,6 +12,8 @@ import { ExternalIcon } from "@/components/icons";
 import { SketchFrame } from "@/components/motion/SketchFrame";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Note } from "@/components/Note";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: seo.products.title,
@@ -23,6 +25,7 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/products" }])} />
       <PageHero title={productsIntro} note="more to come" />
 
       <section className="section products" aria-label="Products">

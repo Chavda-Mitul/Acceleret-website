@@ -377,7 +377,7 @@ export interface CaseStudy {
    */
   order?: number | null;
   /**
-   * Industry and kind of software ("Real estate", "CRM"). Press Enter after each.
+   * Industry and kind of software ("Real estate", "CRM"). Press Enter after each. CRM, ERP, Automation, AI, Mobile app, Website, Portal, Platform, eCommerce and Integrations also link the case study to that service on /services, and back.
    */
   tags?: string[] | null;
   /**
