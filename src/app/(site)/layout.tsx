@@ -38,9 +38,12 @@ export const metadata: Metadata = {
   openGraph: baseOpenGraph,
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
-  // Google Search Console HTML-tag token. It is public (served in every page's <head>),
-  // so it lives here rather than in the server's .env.
-  verification: { google: "FKlhWlwQVmTzXiJIHHl9VDVAOhUvYUmLf8gH1lZadRw" },
+  // Google Search Console HTML-tag tokens, one <meta> each: every Google account that
+  // verifies the site gets its own. They are public (served in every page's <head>),
+  // so they live here rather than in the server's .env. Removing one un-verifies its owner.
+  verification: {
+    google: ["FKlhWlwQVmTzXiJIHHl9VDVAOhUvYUmLf8gH1lZadRw", "wsw7ZlkyK__uEvXUF10rU3uWKw9oHBvXVUeI6oqGxFY"],
+  },
 };
 
 /* Google Analytics 4 measurement ID. Like the token above it is public (every page sends it),
