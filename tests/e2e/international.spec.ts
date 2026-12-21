@@ -13,9 +13,11 @@ test("the home page title and trust block speak to buyers abroad", async ({ page
   await expect(page).toHaveTitle(/US, UK & Gulf/);
   const trust = page.locator(".trust");
   await expect(trust.getByRole("heading", { name: "Built in Surat. Now onboarding international clients." })).toBeVisible();
-  for (const value of ["20+", "Since 2020", "25+"]) {
+  for (const value of ["Hundreds", "Since 2020", "25+"]) {
     await expect(trust.locator(".facts__value", { hasText: value })).toHaveCount(1);
   }
+  // The founders withdrew the "20+ systems shipped" count on 21 Dec 2026.
+  await expect(trust).not.toContainText("systems shipped");
 });
 
 test("every booking button opens Google Calendar in a new tab", async ({ page, isMobile }) => {
