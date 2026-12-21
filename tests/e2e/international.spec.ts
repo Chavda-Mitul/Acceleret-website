@@ -91,3 +91,17 @@ test("the new case studies are published and no quote credits Innodify", async (
   await expect(page.getByRole("heading", { level: 1, name: /1,200\+ travel businesses/ })).toBeVisible();
   await expect(page.locator(".case__value", { hasText: "1,286" })).toBeVisible();
 });
+
+test("the new case studies show their designed covers", async ({ page }) => {
+  for (const slug of ["travel-nexus-portal", "masti-tours-crm", "website-recovery-and-hardening", "nitya-travels-fleet"]) {
+    await page.goto(`/case-studies/${slug}`);
+    const cover = page.locator(".case__cover img");
+    await expect(cover).toHaveAttribute("src", new RegExp(slug));
+    await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+    // Payload adds "-1", "-2"… when a file of that name is already in media/
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      new RegExp(`${slug}(-\\d+)?-1200x630`),
+    );
+  }
+});

@@ -62,12 +62,13 @@
 **Fix**: The owner confirmed 908 in chat. main already carried it (commit 7684b1c, "Change the office address to 908 International Wealth Center"); this branch was rebased onto it.
 **Regression Test**: tests/e2e/seo.spec.ts checks /contact publishes a street address; the unit number itself is content.
 
-## ISSUE-007: The four case studies added on 2026-12-21 have no cover image
-**Status**: Accepted Risk
+## ISSUE-007: The four case studies added on 2026-12-21 had no cover image
+**Status**: Resolved
 **Severity**: Low
 **Discovered**: 2026-12-21
-**Symptom**: Travel Nexus, Masti Tours, the website recovery and Nitya Travels show as text-only cards; sharing uses the drawn title card.
-**Root Cause**: No suitable wide images were supplied; the migration does not upload media.
-**Workaround**: Add a cover in /admin (Case studies → Cover image, about 1600 × 900). No code change needed.
-**Fix**:
-**Regression Test**: tests/e2e/work.spec.ts already checks og:image falls back for every case study.
+**Resolved**: 2026-12-21
+**Symptom**: Travel Nexus, Masti Tours, the website recovery and Nitya Travels showed as text-only cards; sharing used the drawn title card.
+**Root Cause**: No suitable wide images were supplied.
+**Workaround**: None needed.
+**Fix**: At the owner's request, four 1600 × 900 covers were designed in the site's style (src/migrations/covers/*.jpg) and the migration uploads each to Media when it creates the case study. The deploy's build container mounts shared/media, so the files persist.
+**Regression Test**: tests/e2e/international.spec.ts "the new case studies show their designed covers".

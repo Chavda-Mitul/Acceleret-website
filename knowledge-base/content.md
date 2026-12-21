@@ -13,7 +13,7 @@ Holds every word and public fact on acceleret.com. Fixed page copy lives in Type
 | src/content/services.ts, process.ts | The six services; embed → map → build → run |
 | src/content/products.ts | Product cards (Kliently, linking to kliently.in) |
 | src/content/team.ts | Founders: role line, photo under public/team, LinkedIn; `mergerLine` is the /team lead |
-| src/migrations/20261221_120000_international_case_studies.ts | Four case studies and the Innodify-quote removal |
+| src/migrations/20261221_120000_international_case_studies.ts | Four case studies with their covers (src/migrations/covers/*.jpg) and the Innodify-quote removal |
 | src/scripts/seed-work.ts | The original seven case studies, imported once on the first deploy |
 
 Components: src/components/international/{TrustBlock,TimeZones,Faq}.tsx and src/components/BookingLink.tsx; styles in src/styles/international.css.

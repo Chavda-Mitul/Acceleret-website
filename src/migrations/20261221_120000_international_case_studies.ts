@@ -1,3 +1,6 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import type { MigrateDownArgs, MigrateUpArgs } from '@payloadcms/db-postgres'
 
 /*
@@ -13,9 +16,11 @@ import type { MigrateDownArgs, MigrateUpArgs } from '@payloadcms/db-postgres'
  *
  * The first deployment imported the original case studies once (seed-work.ts);
  * later deployments only run migrations, which is why content arrives this way.
- * Covers are left empty: the site draws a title card for sharing, and a cover can
- * be added in /admin at any time.
+ * Each new case study gets a designed cover from ./covers/<slug>.jpg (1600 × 900,
+ * drawn in the site's style), uploaded to Media like the original covers.
  */
+
+const coversDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'covers')
 
 type Study = {
   slug: string
@@ -29,6 +34,8 @@ type Study = {
   whatWeBuilt: string
   features: string[]
   outcomes: { value?: string; label: string }[]
+  /** Alt text for ./covers/<slug>.jpg */
+  coverAlt: string
 }
 
 const studies: Study[] = [
@@ -39,6 +46,7 @@ const studies: Study[] = [
     result: 'Members sign in, register and pay on their phones, and 1,286 member records moved over with zero duplicates.',
     order: 1,
     tags: ['Travel', 'Portal'],
+    coverAlt: 'Spreadsheet and chat scraps turning into one line that ends at a phone showing a Register button',
     summary: {
       problem: 'Members, payments and event tables lived in spreadsheets, screenshots and chats.',
       built: 'A mobile-first member portal and a rebuilt admin desk.',
@@ -69,6 +77,7 @@ const studies: Study[] = [
     result: 'Five selling desks, Accounts and the field team on one system, built so every lost sale is counted by reason.',
     order: 2,
     tags: ['Travel', 'CRM', 'Automation', 'AI'],
+    coverAlt: 'Seven desks, from Visa to the field team, joined to one client record',
     summary: {
       problem: 'Quotes, follow-ups and lost sales lived in WhatsApp screenshots, Excel and memory.',
       built: 'One CRM for Visa, Holidays, Hotels, Insurance, Tickets, Accounts and the field team.',
@@ -98,6 +107,7 @@ const studies: Study[] = [
     result: 'Back online in a day after 31 days down, a hidden intruder removed, and five protections added.',
     order: 3,
     tags: ['Legal services', 'Security'],
+    coverAlt: 'A server log of the outage and clean-up above five shields for the protections added',
     summary: {
       problem: 'The website had shown a database error for 31 days, and nobody knew why.',
       built: 'An evidence-led repair, removal of a hidden intruder, and five layers of protection.',
@@ -128,6 +138,7 @@ const studies: Study[] = [
     result: 'An office dashboard, a customer app and a driver app with live GPS, from booking to GST invoice.',
     order: 4,
     tags: ['Travel', 'Fleet', 'Mobile app', 'Web app'],
+    coverAlt: 'A route from booking through driver, live trip and duty slip to the GST invoice',
     summary: {
       problem: 'A cab operator serving individual and corporate customers needed one system for bookings, drivers and billing.',
       built: 'A web dashboard plus customer and driver apps on iOS and Android.',
@@ -171,12 +182,21 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
       payload.logger.info(`Case study ${s.slug} already exists; left unchanged.`)
       continue
     }
+    const data = await readFile(path.join(coversDir, `${s.slug}.jpg`))
+    const cover = await payload.create({
+      collection: 'media',
+      context,
+      req,
+      data: { alt: s.coverAlt },
+      file: { data, mimetype: 'image/jpeg', name: `${s.slug}.jpg`, size: data.length },
+    })
     await payload.create({
       collection: 'case-studies',
       context,
       req,
       data: {
         title: s.title,
+        coverImage: cover.id,
         slug: s.slug,
         client: s.client,
         result: s.result,
@@ -214,14 +234,15 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
 }
 
 /*
- * Removes the four case studies again. The Innodify quotes are not restored:
- * the founders decided to stop publishing them.
+ * Removes the four case studies and their covers again. The Innodify quotes are
+ * not restored: the founders decided to stop publishing them.
  */
 export async function down({ payload, req }: MigrateDownArgs): Promise<void> {
-  await payload.delete({
-    collection: 'case-studies',
-    where: { slug: { in: studies.map((s) => s.slug) } },
-    context,
-    req,
-  })
+  const where = { slug: { in: studies.map((s) => s.slug) } }
+  const found = await payload.find({ collection: 'case-studies', where, depth: 0, pagination: false, draft: true, req })
+  const covers = found.docs
+    .map((d) => d.coverImage)
+    .filter((id): id is number => typeof id === 'number')
+  await payload.delete({ collection: 'case-studies', where, context, req })
+  if (covers.length) await payload.delete({ collection: 'media', where: { id: { in: covers } }, context, req })
 }
