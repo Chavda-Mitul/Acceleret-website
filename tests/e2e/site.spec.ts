@@ -175,8 +175,13 @@ test("pressing turns the arrow into a pencil that draws, and scrolling rubs it o
   await page.mouse.click(720, 820);
   await expect(layer).toBeHidden(); // a click never leaves a mark
   await page.mouse.move(200, 470);
-  await page.mouse.down();
-  await expect(html).toHaveClass(/is-pressing/);
+  // The pencil starts listening only after hydration, which a slow machine can finish after the
+  // load event; a press before then is lost, so press again until the page takes it.
+  await expect(async () => {
+    await page.mouse.up();
+    await page.mouse.down();
+    await expect(html).toHaveClass(/is-pressing/, { timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
   for (let i = 1; i <= 20; i++) await page.mouse.move(200 + i * 15, 470 + Math.sin(i / 2) * 12);
   await page.mouse.up();
   await expect(layer).toBeVisible();

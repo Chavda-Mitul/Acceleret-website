@@ -121,3 +121,15 @@
 **Workaround**: After the PR's checks pass and it is merged, deploy from an operator machine with root SSH: `ssh root@195.35.6.248 '/usr/local/sbin/acceleret-deploy "deploy <full 40-character main SHA>"'`. It is the same helper the workflow calls (backup, migrations, build, health checks, promotion); then confirm the X-Acceleret-Release header. See deployment.md.
 **Fix**: Cleared on its own side of the network, cause not identified from here: Deploy VPS1 failed for f2637c8 (07:58 UTC re-run), 4f7fd26 (08:34) and cbcb5fa (09:50), then succeeded for 5aadeb1 (10:38, already serving), bba3f92 (10:52) and b53fbcd (13:07, PR #25). Nothing was changed on VPS1. If the timeouts return, check the provider's VPS firewall first and deploy manually meanwhile.
 **Regression Test**: None automated (infrastructure). Each main run's Deploy VPS1 job is the check.
+
+## ISSUE-012: The pencil test failed on a slow GitHub runner
+**Status**: Resolved
+**Severity**: Low
+**Discovered**: 2026-12-21
+**Resolved**: 2026-12-21
+**Symptom**: Production checks on main 3d6f3ee (run 50812909076, first attempt) failed one test, `site.spec.ts` "pressing turns the arrow into a pencil that draws, and scrolling rubs it out": the html element never got `is-pressing` within 10 s. The other 134 passed and a re-run of the failed job passed, so the deploy was only delayed.
+**Root Cause**: A race in the test, not in the site. PencilLayer (src/components/motion/PencilLayer.tsx) adds its pointer listeners in a useEffect after hydration, which a slow machine can finish after the load event that `page.goto` waits for. The test pressed the mouse once right after loading; a press before the listeners exist is lost, and nothing pressed again. Reproduced locally on a CPU throttled 4× (CDP Emulation.setCPUThrottlingRate, 4 workers): the old press failed 8 of 8 times.
+**Workaround**: Re-run the failed job.
+**Fix**: The test now presses again (up, then down) until the page takes it, each try waiting up to 1 s for `is-pressing`, for up to 15 s. With the same 4× throttle the new logic passed 8 of 8 (twice); unthrottled, the fixed test passed 10 of 10 in a row. No site code changed.
+**Regression Test**: tests/e2e/site.spec.ts, "pressing turns the arrow into a pencil that draws, and scrolling rubs it out".
+
