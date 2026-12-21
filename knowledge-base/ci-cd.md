@@ -28,7 +28,7 @@ Merge reviewed changes to main to deploy. A manually dispatched run must target 
 - The production environment may require owner approval if its protection settings are later enabled.
 - Existing branch protection was absent at inspection. The workflow gates its own deployment, but an unprotected branch can still be merged without successful PR checks.
 - Production builds run with bounded resources on VPS1 against actual content. GitHub checks run independently against test content.
-- Since 2026-12-21 the Deploy VPS1 job times out at its SSH connection (ISSUE-011). Production checks are unaffected; until it is fixed, deploy manually (deployment.md).
+- On 2026-12-21 the Deploy VPS1 job timed out at its SSH connection for three merges (ISSUE-011); it works again from 10:38 UTC that day. If it recurs, deploy manually (deployment.md).
 - SSH keys are written only to the ephemeral runner's private temporary files. General commands and short or non-main deployment refs are rejected by the server helper.
 
 ## How it is tested
