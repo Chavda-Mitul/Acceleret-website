@@ -1,15 +1,16 @@
 ## Current Status
 **Last Updated**: 2026-12-21
-**Last Agent Session**: On branch claude/dependency-advisories (built on PR #21 head bc78f30), moved Payload 3.90.2 → 3.91.0 and patched flagged transitive packages in range (ISSUE-009 narrowed from 31 to 18 audit entries). Recorded ISSUE-010: production Node 22.23.2 is behind three Node security releases and blocks Payload 3.92+. Not merged or deployed; its PR waits until #21 merges. Before that, PR #21 upgraded Next.js 16.4.0 → 16.4.5 (ISSUE-008).
-**Test Suite Status**: On claude/dependency-advisories (Payload 3.91.0) with a fresh local database (three migrations, then both seeds): typecheck, lint, ten Python deployment tests and the production build pass; Playwright 130 passed, 34 skipped, 0 failed, the same per-test outcomes as the #21 baseline. /admin login, a draft post and /api/case-studies checked by hand.
+**Last Agent Session**: On branch claude/dependency-advisories (rebased onto main 4f7fd26, after PR #21 merged), moved Payload 3.90.2 → 3.91.0 and patched flagged transitive packages in range (ISSUE-009 narrowed from 31 to 18 audit entries). Recorded ISSUE-010: production Node 22.23.2 is behind three Node security releases and blocks Payload 3.92+. Its PR is open for the owner; not merged or deployed. Before that, PR #21 upgraded Next.js 16.4.0 → 16.4.5 (ISSUE-008) and was squash-merged as 4f7fd26.
+**Test Suite Status**: On claude/dependency-advisories (Payload 3.91.0) with a fresh local database (three migrations, then both seeds): typecheck, lint, ten Python deployment tests and the production build pass; Playwright 130 passed, 34 skipped, 0 failed, the same per-test outcomes as the #21 baseline, before and after the rebase. /admin login, a draft post and /api/case-studies checked by hand.
 
 ## In Progress
 - [x] Hosting, HTTPS, backups and CI/CD (2026-10-14; see changelog).
 - [x] International copy, booking CTA, FAQ, founders, Kliently, four case studies with covers (PR #20, merged to main as f2637c8 on 2026-12-21).
 - [ ] Verify the Deploy VPS1 job for f2637c8, the release header, the four new case studies and the cleared quotes on https://acceleret.com.
 - [x] Next.js 16.4.5 security upgrade (PR #21, branch claude/next-security-upgrade-93aa8b).
-- [ ] Owner reviews and merges PR #21; then confirm the Deploy VPS1 job and that the X-Acceleret-Release header matches the merge commit.
-- [x] Payload 3.91.0 and in-range dependency updates for ISSUE-009 (branch claude/dependency-advisories; open its PR against main after #21 merges, rebased onto main).
+- [x] Owner merged PR #21 (squash 4f7fd26, 2026-12-21).
+- [ ] Confirm the Deploy VPS1 job and that the X-Acceleret-Release header matches the merge commit.
+- [x] Payload 3.91.0 and in-range dependency updates for ISSUE-009 (branch claude/dependency-advisories, PR open for the owner).
 - [ ] Update the production Node image to 22.24.0 or newer on VPS1 (ISSUE-010; operator work), then move Payload to 3.92.1+ for undici 7.30.1 (rest of ISSUE-009).
 
 ## Blocked On
