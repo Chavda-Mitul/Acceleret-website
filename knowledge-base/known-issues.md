@@ -86,11 +86,25 @@
 **Regression Test**: None automated. The production build and the full Playwright suite cover the upgrade: 112 passed and 34 skipped on db3ceab both before and after, and 130 passed and 34 skipped after merging f2637c8. Re-check `npm audit` whenever Next.js changes.
 
 ## ISSUE-009: npm audit still reports advisories outside Next.js
+**Status**: Open (narrowed on 2026-12-21; the rest waits on ISSUE-010 or on upstream releases)
+**Severity**: Medium (was High: the critical and the advisories the public site could reach are fixed)
+**Discovered**: 2026-12-21
+**Symptom**: After the Next.js upgrade, `npm audit` listed 31 advisories (1 critical, 8 high, 21 moderate, 1 low); none of them were in next. After the dependency update it lists 18 (0 critical, 5 high, 12 moderate, 1 low), and they come from four packages. npm repeats a dependency's advisory on every package above it, so payload and every @payloadcms/* package are listed again because of undici.
+**Root Cause**: What remains, and why it stays:
+- undici 7.29.1 (8 advisories fixed in 7.30.1, 4 of them high). Payload pins undici exactly. 7.30.1 first ships in Payload 3.92.0, which requires Node `^22.23.4 || >=24.22.1`; production runs Node 22.23.2 (ISSUE-010). Reachable only through payload/dist/uploads/safeFetch.js: the paste-from-URL endpoint and remote files on a Media create or update. Both need a signed-in CMS user. The public pages and the contact action do not use it.
+- happy-dom 20.14.6 through @lexical/headless 0.50.0 (2 high; also lists @lexical/headless and @payloadcms/richtext-lexical). Every Payload 3.x release up to 3.97.0 pins @lexical/headless 0.50.0, which accepts only happy-dom ^20; the fix is 21.0.4. happy-dom is loaded only by the `@lexical/headless/dom` entry point, which neither Payload nor this site imports, and the production build (.next) has no reference to it.
+- dompurify 3.4.15 through monaco-editor 0.57.0 (7 advisories, 1 high; monaco-editor listed as low). monaco-editor pins dompurify exactly, and the newest release, 0.58.0, pins 3.4.17, which is still affected. The npm copy is never shipped: @payloadcms/ui's code editor uses @monaco-editor/loader's default, which loads monaco 0.55.1 from cdn.jsdelivr.net in the admin browser, and .next/static contains no DOMPurify. The site's collections have no code fields.
+- esbuild 0.18.20 through @esbuild-kit/core-utils and drizzle-kit 0.31.7 (1 moderate; also lists @esbuild-kit/esm-loader, drizzle-kit and @payloadcms/db-postgres). Every db-postgres release up to 3.97.0 pins drizzle-kit 0.31.7, and the deprecated @esbuild-kit packages pin esbuild 0.18. The advisory is about esbuild's development server (`serve`), which drizzle-kit never starts. drizzle-kit is used by `migrate:create` and the development schema push.
+**Workaround**: None needed for happy-dom, dompurify and esbuild while they stay unloaded or unserved. undici is limited to signed-in CMS users (production has one).
+**Fix**: Partial, 2026-12-21: Payload and all @payloadcms/* 3.90.2 → 3.91.0 (nodemailer 9.1.1 → 10.6.9, undici 7.29.0 → 7.29.1), plus lockfile-only updates inside the declared ranges: ws 8.23.4, fast-uri 3.1.9, semver 6.3.2 and 7.8.6, cross-spawn 7.1.2, zod 4.6.7, typescript-eslint 8.76.0 (minimatch 11.0.20). Next: once production, CI and local development run Node ≥ 22.23.5 (ISSUE-010), move Payload to 3.92.1 or later for undici 7.30.1. 3.97.0 needs `^22.23.5`. happy-dom, dompurify and esbuild need new upstream releases.
+**Regression Test**: `npm audit` should list exactly the four groups above (18 entries) until the next Payload move. Re-check whenever Payload changes.
+
+## ISSUE-010: Production Node.js 22.23.2 is behind three Node security releases
 **Status**: Open
 **Severity**: High
 **Discovered**: 2026-12-21
-**Symptom**: After the Next.js upgrade, `npm audit` lists 31 advisories (1 critical, 8 high, 21 moderate, 1 low); none of them are in next.
-**Root Cause**: They come from Payload 3.90.2's packages (audit points to fixes in 3.91.0 to 3.97.0 for db-postgres, email-nodemailer and plugin-seo) and from transitive packages: nodemailer, undici, happy-dom through @lexical/headless, dompurify through monaco-editor, ws, zod, fast-uri, semver, minimatch, esbuild through drizzle-kit, cross-spawn (Windows-only command injection) and typescript-eslint tooling.
-**Workaround**: None yet. Which of them are reachable in production has not been assessed.
+**Symptom**: VPS1 builds and runs the site on node:22.23.2-bookworm-slim (pinned by digest at provisioning; see deployment.md). The Node.js release index marks 22.23.4 (2026-10-20), 22.23.5 (2026-11-11) and 22.24.0 (2026-12-07) as security releases. Payload 3.92.0 and later refuse to support it (`engines`: `^22.23.4 || >=24.22.1`; 3.97.0: `^22.23.5 || ^24.22.3 || >=26.13.1`), which blocks the rest of ISSUE-009.
+**Root Cause**: The image is fixed at provisioning and nothing updates it. Payload's PR #18957 says 22.23.4 carries the October 2026 Node security fixes (Brotli decoder, TLS certificate validation). Which of them affect this site has not been assessed.
+**Workaround**: None in the repository. The image digest lives in the root-owned server configuration that provision.py writes, so changing it is VPS operator work.
 **Fix**:
-**Regression Test**: Run `npm audit` after the dependency update.
+**Regression Test**: None yet. After the image changes, `docker exec <app container> node -v` on VPS1 and the CI run should report the new version. CI's `node-version: "22"` already picks the newest 22.x. The local machine (Node 24.18.0) is below Payload 3.92's floor too.
