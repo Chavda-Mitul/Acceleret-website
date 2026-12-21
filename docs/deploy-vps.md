@@ -96,8 +96,9 @@ PAYLOAD_SECRET=paste-a-long-random-string
 DATABASE_URI=postgres://acceleret:CHANGE_ME@localhost:5432/acceleret
 
 # --- Contact form: at least one of these, or every send fails
-# Option A, email through Resend (resend.com). acceleret.com must be verified there.
-RESEND_API_KEY=
+# Option A, email through Amazon SES (ap-south-1): an IAM user's SMTP credentials
+SES_SMTP_USER=
+SES_SMTP_PASS=
 LEADS_TO_EMAIL=support@acceleret.com
 LEADS_FROM_EMAIL=Acceleret website <website@acceleret.com>
 # Option B, a webhook such as a Google Sheet (Apps Script) or Make/Zapier
@@ -261,7 +262,7 @@ computer). A backup that only lives on the server is lost with the server.
 | Problem | Look at |
 |---|---|
 | Site down or 502 | `pm2 status`, then `pm2 logs acceleret --lines 100` |
-| Contact form says it didn't send | `pm2 logs acceleret`, and check the RESEND / webhook settings in `.env` |
+| Contact form says it didn't send | `pm2 logs acceleret`, and check the SES_SMTP / webhook settings in `.env` |
 | Build fails at "migrate" | `DATABASE_URI` in `.env`, and `sudo systemctl status postgresql` |
 | Images missing | `ls ~/site/media`; restore it from a backup |
 | HTTPS errors | `sudo certbot renew --dry-run`, then `sudo nginx -t` |

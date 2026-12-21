@@ -9,6 +9,7 @@
 | Database | Isolated PostgreSQL 17 via @payloadcms/db-postgres |
 | Hosting | VPS1, Ubuntu 24.04, Docker and Nginx; live over HTTPS |
 | Auth | Payload users at /admin |
+| Email | Amazon SES SMTP via nodemailer for contact-form enquiries (needs SES_SMTP_USER/PASS) |
 | Test Runner | Playwright 1.64, desktop and 360px mobile Chrome |
 
 ## Directory Structure
@@ -20,7 +21,7 @@
 - `src/scripts`: first-deployment content imports.
 - `src/lib`: cached CMS queries, contact delivery and shared utilities.
 - `public`: checked-in assets; `media` is untracked persistent CMS storage.
-- `tests/e2e`: production browser and validation checks.
+- `tests/e2e`: production browser and validation checks. `tests/fake-ses.ts`: the fake SES SMTP server those runs send contact email to.
 - `docs`: editorial guidance and historical launch instructions.
 
 ## Critical Rules

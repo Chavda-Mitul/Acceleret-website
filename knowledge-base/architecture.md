@@ -6,7 +6,7 @@ One Next.js application serves public company pages, Payload's administration in
 ## Architecture Diagram
 Browser -> Nginx HTTPS -> Next.js / Payload -> PostgreSQL
                                       -> media/ uploads
-                                      -> .data/leads.jsonl / Resend / webhook
+                                      -> .data/leads.jsonl / Amazon SES SMTP -> support@ / webhook
 
 ## Layers & Responsibilities
 | Layer | Technology | Responsibility |
@@ -26,7 +26,7 @@ Public blog and case-study queries use Payload's local API with explicit publish
 The integrated CMS shares the application process. Production database migration and content seeding are explicit operations, separate from HTTP runtime. File delivery is a supported server-side contact channel when LEADS_FILE=1.
 
 ## External Dependencies
-PostgreSQL is required for builds and dynamic CMS routes. Resend/webhook are optional configured contact channels. Gmail SMTP is used only for admin email when SMTP_PASS exists. Google Analytics (ID in the site layout) loads only in production builds outside CI.
+PostgreSQL is required for builds and dynamic CMS routes. Amazon SES (SMTP, ap-south-1) emails each enquiry to support@ when SES_SMTP_USER and SES_SMTP_PASS are set (src/lib/lead-email.ts); if SES is down, the request still lands in the leads file. The webhook is an optional, unconfigured channel. Gmail SMTP is used only for admin email when SMTP_PASS exists. Google Analytics (ID in the site layout) loads only in production builds outside CI.
 
 ## Scalability & Limits
 VPS1 also runs unrelated applications. Build workloads should run off-host. One site process and one isolated PostgreSQL database suffice for the current scope; uploaded media and caches must remain writable and persistent as appropriate.
