@@ -5,7 +5,7 @@
 | Layer | Technology |
 |---|---|
 | Language | TypeScript |
-| Framework | Next.js 16.4.0, React 19.3.0, Payload 3.90.2 |
+| Framework | Next.js 16.4.5, React 19.3.0, Payload 3.90.2 |
 | Database | Isolated PostgreSQL 17 via @payloadcms/db-postgres |
 | Hosting | VPS1, Ubuntu 24.04, Docker and Nginx; live over HTTPS |
 | Auth | Payload users at /admin |

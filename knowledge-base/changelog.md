@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-21 — Upgrade Next.js to 16.4.5 for published security advisories
+**What**: Upgraded next, eslint-config-next and @next/third-parties from 16.4.0 to 16.4.5. No application code changed.
+**Why**: next@16.4.0 is affected by ten published advisories, two of them critical unauthenticated RCEs (ISSUE-008). It also made every agent-run `next build` stop once with SecurityFatalError.
+**Impact**: Patch release within 16.4. Payload 3.90.2 accepts next >=16.3.3 <17, so Payload is unchanged. Production picks it up on the next main deploy, which runs npm ci from the lockfile. The build's route table is unchanged.
+**Files Changed**: package.json, package-lock.json, knowledge-base/README.md, changelog.md, decisions.md, known-issues.md, active-context.md
+**Tests**: Same throwaway PostgreSQL 17 database before and after (migrate, then seed:work and seed:blog with SEED_PUBLISH=1, all with NODE_ENV=production). typecheck and lint pass; ten Python deployment tests pass. The production build on 16.4.0 stopped once with SecurityFatalError; on 16.4.5 it passes on the first run with no notice. Playwright (E2E_PORT=3229): 112 passed, 34 skipped, 0 failed both before and after, with identical per-test outcomes. Checked by hand against `next start`: the SVG product logo, case-study and blog images through /_next/image, /api/case-studies, sitemap, RSS, robots, /admin, the /work redirect, 404 and the security headers. The npm advisory bulk endpoint reports no advisories for next@16.4.5. After merging main f2637c8 (PR #20) into the branch, everything was re-run on a fresh database (three migrations, including the cover uploads, then both seeds): typecheck, lint, Python tests and the build pass, and Playwright passed 130 with 34 skipped, 0 failed, the same count PR #20 reported on 16.4.0. No automated test added: this is a dependency-only change with no new behaviour, and the existing suite is the regression check.
+**Commit**: the PR commit on branch claude/next-security-upgrade-93aa8b
+
+- 16.4.5 is the release that carries the fixes. 16.4.6 only adds bug-fix backports, including automatic compression of route-handler responses. 16.5.3 is what `next upgrade --agent=security` would pick (the newest release in the major).
+- The lockfile diff is limited to the Next packages. The local npm 10.8.2 drops the `libc` fields of 38 Linux optional packages, and `npm install` also re-resolved an unrelated dev dependency (fastq 1.20.3 → 1.20.5); both were kept out (see decisions.md). The lockfile's root entry for @payloadcms/email-nodemailer now matches the exact 3.90.2 in package.json (it said ^3.90.2).
+- `npm audit` still lists 31 advisories in other packages (ISSUE-009); next is no longer among them.
+- ISSUE-005 (the build notice, added by PR #20) is now marked Resolved and points to ISSUE-008.
+
 ## 2026-12-21 — International buyer copy, booking CTA, founders and four new case studies
 **What**: Implemented the founder-confirmed parts of the 17 Dec 2026 international copy pack: new home title/meta, a trust block, a time-zone section, a buyers' FAQ, a Google Calendar booking CTA, founder photos/roles/LinkedIn, Kliently on /products, and a content migration adding four case studies and removing the three quotes that credited Innodify.
 **Why**: The owner wants acceleret.com to convert buyers in North America, the UK/Europe and the Gulf, using only facts the founders confirmed in chat on 21 Dec 2026 (see content.md).
