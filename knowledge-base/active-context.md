@@ -1,7 +1,7 @@
 ## Current Status
 **Last Updated**: 2026-12-21
-**Last Agent Session**: Implemented the founder-confirmed international buyer changes (copy, trust block, time zones, FAQ, Google Calendar booking CTA, founders, Kliently) and a content migration adding four case studies and removing three Innodify quotes. Not committed or deployed.
-**Test Suite Status**: Local typecheck and lint pass; production build passes (an agent-run build first stops on the Next.js security notice, ISSUE-005, then passes on re-run); full Playwright suite 103 passed with nine intentional skips. Migration verified on production-shaped, fresh, re-run and rolled-back local databases. Production is still on c85295c20aea5c3132cfa5765c80dcde22633ec1 (verified 2026-10-14).
+**Last Agent Session**: On branch international-buyer-copy (PR open for the owner), implemented the founder-confirmed international buyer changes (copy, trust block, time zones, FAQ, Google Calendar booking CTA, founders, Kliently) and a content migration adding four case studies and removing three Innodify quotes. Not committed or deployed.
+**Test Suite Status**: Local typecheck and lint pass; production build passes (an agent-run build first stops on the Next.js security notice, ISSUE-005, then passes on re-run); full Playwright suite 130 passed with 34 intentional skips on the branch rebased onto main (db3ceab). Migration, including the four cover uploads, verified on production-shaped, fresh, re-run and rolled-back local databases. Production is still on c85295c20aea5c3132cfa5765c80dcde22633ec1 (verified 2026-10-14).
 
 ## In Progress
 - [x] Hosting, HTTPS, backups and CI/CD (2026-10-14; see changelog).
