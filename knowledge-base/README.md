@@ -15,7 +15,8 @@
 - `src/app/(site)`: public pages and contact server action.
 - `src/app/(payload)`: CMS admin and REST API.
 - `src/collections`, `src/payload.config.ts`: CMS schema and adapters.
-- `src/migrations`: committed production database migrations.
+- `src/migrations`: committed production database migrations, including content-only ones.
+- `src/content`: fixed page copy and confirmed public facts (see content.md).
 - `src/scripts`: first-deployment content imports.
 - `src/lib`: cached CMS queries, contact delivery and shared utilities.
 - `public`: checked-in assets; `media` is untracked persistent CMS storage.
@@ -37,6 +38,7 @@
 | Repo | https://github.com/Chavda-Mitul/Acceleret-website |
 | Prod URL | https://acceleret.com |
 | VPS1 | srv1922603, 195.35.6.248 |
+| CI/CD | GitHub Actions checks and automatic main deployment; first successful production run 38563913113 |
 | Test Command | `npm run check` (requires PostgreSQL and local Chrome) |
 
 ## Reading Order
@@ -51,3 +53,4 @@
 | deployment.md | VPS1 operations, storage, backups and recovery |
 | ci-cd.md | GitHub checks and production deployment |
 | security.md | CMS bootstrap, HTTPS session cookies and deployment credentials |
+| content.md | Before changing any copy, public fact, CTA or case study |

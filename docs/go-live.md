@@ -1,9 +1,11 @@
 # Going live
 
-The site is live at **https://acceleret.com** on VPS1 as of 2026-10-14, serving
-main commit `61f6d1c4212ce94fec3f5e4c7078f9b7729dba79`. HTTP and www redirect
-to the canonical HTTPS host. The CMS, seven case studies, cover images and private
-contact storage were verified. Email notifications remain unconfigured.
+The site is live at **https://acceleret.com** on VPS1 as of 2026-10-14. The first
+GitHub automatic deployment served merge commit `c85295c20aea5c3132cfa5765c80dcde22633ec1`,
+verified against its public release header. HTTP and www redirect to canonical HTTPS.
+The CMS, seven case studies, cover images and persistent contact receipt were verified
+again after that deployment. Email notifications remain unconfigured. For the current
+release, check the latest successful main workflow and the live X-Acceleret-Release header.
 
 Current operations are documented in [deployment.md](../knowledge-base/deployment.md)
 and [ci-cd.md](../knowledge-base/ci-cd.md). The blank-server commands in deploy-vps.md
@@ -12,8 +14,10 @@ check items only after direct verification or owner confirmation.
 
 ## 1. Code on `main`
 
-- [x] All supplied site work merged into `main` through PR #12. The user merges PRs themselves, with "Squash and merge" on
-      GitHub; the server deploys whatever is on `main`.
+- [x] All supplied site work merged into `main` through PR #12.
+- [x] Hosting and CI/CD PR #13 squash-merged with explicit owner authorization on
+      2026-10-14. Future PR merges remain owner-managed unless separately authorized;
+      successful main checks trigger the production deployment.
 
 ## 2. Outside the server
 
@@ -41,7 +45,7 @@ The full template is in deploy-vps.md, step 4. What matters:
 - [x] Deploy through the reviewed restricted SSH helper, with migrations and all seven
       case studies loaded. No example blog article was published.
 - [x] HTTPS working, with certificate renewal active. Certificate covers acceleret.com
-      and www.acceleret.com and expires 2027-01-12.
+      and www.acceleret.com and expires 2027-01-12. The scoped renewal dry run passed.
 - [x] Admin created privately before public routing; real login succeeds and unauthenticated
       user creation returns 403. Session cookie has Secure and HttpOnly.
 - [ ] A test walkthrough request arrives at support@acceleret.com.
@@ -57,8 +61,9 @@ The full template is in deploy-vps.md, step 4. What matters:
 - [x] Nightly backup systemd timer active, saving private database/media/contact archives
       under `/opt/acceleret/backups`. Uploads persist across releases. A private off-host
       copy was saved on the owner's PC and its PostgreSQL archive manifest verified.
-- [ ] Owner merges [CI/CD PR #13](https://github.com/Chavda-Mitul/Acceleret-website/pull/13),
-      then the actual main deployment job and public release header are verified.
+- [x] [CI/CD PR #13](https://github.com/Chavda-Mitul/Acceleret-website/pull/13) merged;
+      [main workflow 38563913113](https://github.com/Chavda-Mitul/Acceleret-website/actions/runs/38563913113)
+      passed both checks and Deploy VPS1. Public HTTPS matched the exact merged SHA.
 
 ## Open content question
 

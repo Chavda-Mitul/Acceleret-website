@@ -5,6 +5,7 @@ import { HeroSystems } from "./HeroSystems";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { VenomString } from "@/components/motion/VenomString";
 import { Note } from "@/components/Note";
+import { BookingLink } from "@/components/BookingLink";
 
 export function Hero() {
   return (
@@ -16,11 +17,11 @@ export function Hero() {
           </SplitHeading>
           <p className="t-lead hero__sub">{hero.sub}</p>
           <div className="hero__actions">
-            <Link href={site.primaryCta.href} className="btn">
-              {site.primaryCta.label}
+            <BookingLink className="btn">
+              {site.primaryCtaLong}
               <span className="btn-node" aria-hidden />
               <VenomString />
-            </Link>
+            </BookingLink>
             <Link href={hero.secondaryCta.href} className="btn btn-ghost">
               {hero.secondaryCta.label}
             </Link>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { DocumentTitle } from "@/components/DocumentTitle";
+import { BookingLink } from "@/components/BookingLink";
 
 const TITLE = "Page not found | Acceleret";
 
@@ -30,9 +31,7 @@ export default function NotFound() {
             Go to the home page
             <span className="btn-node" aria-hidden />
           </Link>
-          <Link href={site.primaryCta.href} className="btn btn-ghost">
-            {site.primaryCta.label}
-          </Link>
+          <BookingLink className="btn btn-ghost">{site.primaryCtaLong}</BookingLink>
         </div>
       </div>
     </section>

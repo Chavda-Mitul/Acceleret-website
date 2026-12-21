@@ -20,7 +20,7 @@ Browser -> Nginx HTTPS -> Next.js / Payload -> PostgreSQL
 | Testing | Playwright, tsc, ESLint | Public behavior and static validation |
 
 ## Data Flow
-Public blog and case-study queries use Payload's local API with explicit published-only filters. Next cache tags are invalidated by collection hooks. Production migrations in src/migrations create the schema. src/scripts/seed-work.ts imports missing case studies and cover photos; existing entries are skipped. The contact action validates fields and applies spam checks before src/lib/leads.ts delivers to configured channels.
+Public blog and case-study queries use Payload's local API with explicit published-only filters. Next cache tags are invalidated by collection hooks. Production migrations in src/migrations create the schema and, since 2026-12-21, also carry content changes that must reach production with code (20261221_120000 adds four case studies and clears quotes crediting Innodify). src/scripts/seed-work.ts imports missing case studies and cover photos on the first deployment only; existing entries are skipped. The primary CTA leaves the site for the founders' Google Calendar booking page (new tab); the contact form remains the on-site channel. The contact action validates fields and applies spam checks before src/lib/leads.ts delivers to configured channels.
 
 ## Key Design Patterns
 The integrated CMS shares the application process. Production database migration and content seeding are explicit operations, separate from HTTP runtime. File delivery is a supported server-side contact channel when LEADS_FILE=1.

@@ -30,6 +30,22 @@
 **Alternatives Considered**: Reusing the operator root key or adding the account to the Docker group would grant broad host control.
 **Consequences**: The app release can update itself within its container and database scope, while changes to the root helper require operator review/install.
 
+## Decision: Ship case-study content changes as Payload data migrations
+**Date**: 2026-12-21
+**Status**: Accepted
+**Context**: Case studies live in the production database. The deploy helper imports seed-work.ts only on the first release; later releases run `npm run migrate` before building. New case studies and removed quotes had to reach production without operator SSH or manual /admin data entry.
+**Decision**: Add a content-only migration (src/migrations/20261221_120000_international_case_studies.ts) that creates the new case studies when their slug is absent and clears only quotes that still mention Innodify. Keep the content inline in the migration so it is a frozen snapshot. Remove the same quotes from seed-work.ts so fresh databases match.
+**Alternatives Considered**: Re-running seed-work.ts in production needs root access and would not clear quotes. Asking the owner to type four case studies into /admin is slow and error-prone. Changing the deploy helper to always seed would affect a root-owned, reviewed component.
+**Consequences**: The content appears in every database that migrates, CI included, so tests can assert it. Covers travel with it as JPEGs in src/migrations/covers and are uploaded through the Media collection (the deploy's build container mounts shared/media). Migrations run inside the deploy's pre-migration backup window. Editors' later /admin edits are never overwritten (existing slugs are skipped). `down` deletes the four studies but does not restore the quotes.
+
+## Decision: The primary CTA opens an external booking page
+**Date**: 2026-12-21
+**Status**: Accepted
+**Context**: The owner chose a booking link as the main button so buyers in other time zones can pick a slot themselves.
+**Decision**: Every primary CTA renders src/components/BookingLink.tsx, a plain `<a target="_blank" rel="noopener noreferrer">` to the Google Calendar appointment page set in site.primaryCta.href. /contact keeps the form as the written alternative.
+**Alternatives Considered**: Keeping the CTA on /contact with the link inside it adds a click for every buyer. Embedding the calendar in an iframe conflicts with the CSP (frame and script origins) and adds third-party script.
+**Consequences**: No CSP change is needed. The booking hours shown on the site (site.callHours, time-zone rows, FAQ) must be edited by hand whenever the calendar's availability changes.
+
 ## Decision: Enforce production session-cookie flags at TLS termination
 **Date**: 2026-10-14
 **Status**: Accepted

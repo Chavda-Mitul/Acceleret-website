@@ -13,7 +13,7 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-/** The /team page's people: two founders and a partner (pending). */
+/** The /team page's people: the two founders (a partner slot exists but stays pending and hidden). */
 export function Team() {
   const shown = people.filter((p) => !p.pending || site.showPending);
   return (
@@ -41,6 +41,12 @@ export function Team() {
               </h2>
               <p className="person__role">{p.role}</p>
               <p className="person__line">{p.line}</p>
+              {p.linkedin ? (
+                <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="link person__link">
+                  LinkedIn
+                  <span className="sr-only">: {p.name} (opens in a new tab)</span>
+                </a>
+              ) : null}
             </li>
           ))}
         </ul>

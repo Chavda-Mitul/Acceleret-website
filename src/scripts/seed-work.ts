@@ -7,6 +7,10 @@
  *   SEED_PUBLISH=1 npm run seed:work   creates them published (for local testing)
  *
  * Safe to run twice: a case study whose slug already exists is skipped.
+ *
+ * The three jewellery quotes that credited "Innodify" were dropped on 21 Dec 2026
+ * (founders' decision); migration 20261221_120000 removes them from existing
+ * databases and adds the newer case studies.
  */
 import { getPayload } from "payload";
 import config from "../payload.config";
@@ -52,10 +56,6 @@ const studies: Seed[] = [
       { value: "1", label: "Codebase to maintain" },
       { label: "One brand experience across app and website" },
     ],
-    quote: {
-      text: "The Flutter app Innodify built for us is exactly what we envisioned. It looks and feels premium on both iOS and Android, perfectly reflecting our CVD diamond brand. The app store launch was seamless.",
-      role: "Founder",
-    },
     cover: { id: "1605100804763-247f67b3557e", alt: "A diamond ring with a rose-gold halo on a black box" },
   },
   {
@@ -85,10 +85,6 @@ const studies: Seed[] = [
       { label: "Browsing, cart and checkout in one smooth flow" },
       { label: "Fast, search-friendly pages that bring customers in" },
     ],
-    quote: {
-      text: "Our custom website from Innodify perfectly represents our brand. The product galleries look stunning and our customers love the shopping experience. It's exactly what we needed to sell our CVD diamonds online.",
-      role: "Founder",
-    },
     cover: { id: "1599643478518-a784e5dc4c8f", alt: "Two layered gold necklaces with a blue stone and a crescent pendant" },
   },
   {
@@ -118,10 +114,6 @@ const studies: Seed[] = [
       { value: "3", label: "Ways to pay" },
       { value: "5+", label: "Delivery partners, shipping across India" },
     ],
-    quote: {
-      text: "Innodify transformed our traditional jewellery business into a modern online store. The website beautifully showcases our gold, diamond, and silver collections. The payment and delivery integrations work flawlessly.",
-      role: "Owner",
-    },
     cover: { id: "1515562141207-7a88fb7ce338", alt: "A pearl necklace in an open red jewellery box" },
   },
   {

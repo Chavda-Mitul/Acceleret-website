@@ -12,6 +12,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Note } from "@/components/Note";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/schema";
+import { TimeZones } from "@/components/international/TimeZones";
+import { Faq } from "@/components/international/Faq";
 
 export const metadata: Metadata = {
   title: seo.howWeWork.title,
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
 
 // Short asides per stage, each a phrase from the brief's stage copy.
 const stageNotes: Record<string, string> = {
-  embed: "in your office, on your WhatsApp groups",
+  embed: "in your office, or on your calls",
   map: "a one-page map",
   build: "working software every week",
   run: "a long-term partner",
@@ -91,6 +93,8 @@ export default function HowWeWorkPage() {
         ))}
       </div>
 
+      <TimeZones />
+
       <section className="section why" aria-labelledby="why-title">
         <Spine />
         <div className="wrap">
@@ -112,6 +116,8 @@ export default function HowWeWorkPage() {
           </InView>
         </div>
       </section>
+
+      <Faq />
 
       <CtaBand />
     </>
