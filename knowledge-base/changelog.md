@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-21 — Contact-form email confirmed live (ISSUE-001 resolved)
+**What**: Verified that a real enquiry from acceleret.com/contact reaches the inbox behind support@acceleret.com, with Reply-To set to the enquirer, and marked ISSUE-001 resolved.
+**Why**: The task was done only when a live enquiry arrived in support@ (the founder's request, via the HQ session).
+**Impact**: Every website enquiry now reaches support@ → the founders' Gmail, where Muse watches it; the leads file keeps a copy. Gmail files them under the Updates tab, not Primary.
+**Files Changed**: knowledge-base/changelog.md, known-issues.md, active-context.md; docs/go-live.md
+**Tests**: No automated test added because only documentation changed; the code's tests landed in PR #25. Live check on release ca59a51 (container has both SES settings, checked as present without reading them): one labelled enquiry (name "Claude Test", company "SES live test 2026-12-21", email ses-delivery-test@example.com) showed the thank-you; the container logged no `[leads] channel failed`; the leads file has the copy; Gmail (read through the connector) received it in about 8 seconds in the Inbox with From website@acceleret.com, To support@acceleret.com, Reply-To "Claude Test <ses-delivery-test@example.com>", DKIM pass (acceleret.com and amazonses.com), DMARC pass, ARC pass, SPF softfail (expected: Hostinger forwards through MailChannels).
+**Commit**: this PR
+
+- Route seen in the headers: SES ap-south-1 (76.223.180.26) → Hostinger MX de-fra-smtpin7.hostinger.io (SPF pass for mailer.acceleret.com, DKIM pass, DMARC pass) → MailChannels relay → Gmail.
+- The test enquiry stays in the production leads file and in Gmail, labelled as a test.
+
 ## 2026-12-21 — GitHub deploys reach VPS1 again; PR #25 went live without SES credentials
 **What**: Recorded that GitHub's Deploy VPS1 job works again (ISSUE-011 resolved) and that it deployed b53fbcd (PR #25, contact-form email through SES) at 13:07–13:11 UTC.
 **Why**: The notes still said every merge needed a manual deploy. Merging #25 deployed it automatically, before the owner had added the SES SMTP credentials to app.env.

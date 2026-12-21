@@ -28,10 +28,12 @@ check items only after direct verification or owner confirmation.
 - [x] Amazon SES (ap-south-1) with acceleret.com verified, DKIM and MAIL FROM set, out of
       the sandbox since 2026-12-11 (set up for the newsletter; seen in the SES console per its
       knowledge base). Public DNS on 2026-12-21: `mailer.acceleret.com` has the SES SPF TXT and MX.
-- [ ] SES SMTP credentials for the website (their own IAM user) in
-      `/opt/acceleret/secrets/app.env`, then one real enquiry confirmed in support@.
-- [ ] The support@acceleret.com mailbox exists and someone reads it. Walkthrough requests
-      and every public "email us" link go there.
+- [x] SES SMTP credentials for the website (IAM user `acceleret-website-ses-smtp`) in
+      `/opt/acceleret/secrets/app.env`; a labelled live enquiry reached the Gmail inbox
+      support@ forwards to, with Reply-To set to the enquirer (2026-12-21).
+- [x] support@acceleret.com receives mail: since 2026-12-21 it is a Hostinger forwarder to the
+      founders' Gmail, which Muse checks ten times a day (verified by the live enquiry above).
+      Walkthrough requests and every public "email us" link go there.
 
 ## 3. Server `.env`
 
@@ -41,7 +43,7 @@ The full template is in deploy-vps.md, step 4. What matters:
 |---|---|---|
 | `PAYLOAD_SECRET` | yes | Signs admin logins. |
 | `DATABASE_URI` | yes | Blog and case studies; `npm run build:prod` migrates before it builds. |
-| `SES_SMTP_USER` and `SES_SMTP_PASS` | for email to support@ | Not set yet (ISSUE-001). Without them the form only writes the leads file; no mailbox delivery is claimed. |
+| `SES_SMTP_USER` and `SES_SMTP_PASS` | for email to support@ | Configured 2026-12-21 and verified with a live enquiry. |
 | `LEADS_WEBHOOK_URL` | optional | Not configured. |
 | `LEADS_FILE=1` | configured | A private persistent copy at `/opt/acceleret/shared/.data/leads.jsonl`; one labelled real browser submission was verified. |
 | `SMTP_PASS` | later | Only admin forgot-password emails use it; the user is the sole admin and chose to leave it empty. |

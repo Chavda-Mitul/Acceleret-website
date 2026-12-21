@@ -1,11 +1,12 @@
 ## ISSUE-001: External contact notifications are unconfigured
-**Status**: Open
+**Status**: Resolved
 **Severity**: Medium
 **Discovered**: 2026-10-14
+**Resolved**: 2026-12-21
 **Symptom**: Website enquiries reach only the private leads file on VPS1, so nothing arrives in support@acceleret.com. Since 2026-12-21 support@ is a Hostinger forwarder (no copy kept) to acceleret.official@gmail.com, which Muse (the founder's AI agent) checks ten times a day and reports on WhatsApp.
 **Root Cause**: Provider credentials live outside source control. Until 2026-12-21 the email channel was Resend, which was never set up.
 **Workaround**: LEADS_FILE=1 keeps every request in `/opt/acceleret/shared/.data/leads.jsonl`. This does not prove email delivery.
-**Fix**: Code merged to main and deployed by GitHub on 2026-12-21 (b53fbcd, PR #25), but that release started before the credentials existed, so it still writes only the leads file: the form emails each enquiry through Amazon SES SMTP to support@ with Reply-To set to the enquirer, and still writes the file copy. Still needed, in order: the owner creates the website's SES SMTP credentials and adds SES_SMTP_USER and SES_SMTP_PASS to `/opt/acceleret/secrets/app.env`; a release with a new main commit is deployed after that (the helper will not redeploy the commit already live, and `docker restart` keeps the old env); one labelled live enquiry is confirmed in the Gmail inbox support@ forwards to (check Spam too) with the right Reply-To. Mark this resolved only then. Forwarding breaks SPF at Gmail; the email still passes DMARC through SES's DKIM signature (d=acceleret.com, aligned with From website@acceleret.com) as long as the forwarder leaves the message unchanged. No SPF or DNS change is needed (changelog 2026-12-21).
+**Fix**: Every enquiry is emailed through Amazon SES SMTP to support@ with Reply-To set to the enquirer, and the leads file keeps a copy (PR #25, b53fbcd). The owner created IAM user `acceleret-website-ses-smtp` and added its SMTP credentials to app.env; release ca59a51 (PR #26) loaded them. Verified live on 2026-12-21: a labelled enquiry (company "SES live test 2026-12-21") went SES ap-south-1 → Hostinger (support@, SPF and DKIM pass) → Hostinger's forwarder → Gmail Inbox (Updates tab) in about 8 seconds, with From website@acceleret.com, To support@acceleret.com and Reply-To the enquirer; Gmail: DKIM pass for acceleret.com, DMARC pass, SPF softfail (expected after forwarding). No email failure was logged and the leads file has the copy. Forwarding breaks SPF at Gmail, so delivery rests on SES's DKIM signature; no SPF or DNS change is needed (changelog 2026-12-21).
 **Regression Test**: tests/e2e/contact-email.spec.ts (against a fake SES: delivery and Reply-To, the file copy when SES refuses, no header injection); tests/e2e/site.spec.ts (form flow).
 
 ## ISSUE-002: CMS bootstrap must be secured before public launch
