@@ -40,3 +40,34 @@
 **Workaround**: Enforce HTTPS cookie flags at the exact site's proxy.
 **Fix**: Added proxy_cookie_flags for payload-token with secure, httponly and samesite=lax. A repeated real login verifies Secure and HttpOnly; unauthenticated creation remains 403.
 **Regression Test**: Live HTTP verification asserts actual Set-Cookie flags. No automated unit test added because this is Nginx configuration only; nginx -t and actual allowed/denied HTTP requests verified the behavior.
+
+## ISSUE-005: Next.js 16.4.0 security notice stops agent-run builds
+**Status**: Open
+**Severity**: Medium
+**Discovered**: 2026-12-21
+**Symptom**: `npm run build` run by an AI coding agent compiles every route, then ends with "SecurityFatalError: Your version of Next.js is affected by a known security vulnerability" and exit code 1. Running the same command again succeeds.
+**Root Cause**: node_modules/next/dist/lib/upgrade/nudge.js stops a build when it detects an agent (or prompts a person at an interactive terminal outside CI) and the installed Next.js has a published advisory. In CI and the non-interactive VPS deploy it returns without stopping. The notice recommends upgrading Next.js.
+**Workaround**: Re-run the build. Do not run the upgrade command it prints without the owner's go-ahead: it changes a core dependency.
+**Fix**:
+**Regression Test**: None; this is upstream tooling behaviour. The underlying advisory needs a separate, tested Next.js upgrade.
+
+## ISSUE-006: Office address differs between the site and the company profile
+**Status**: Resolved
+**Severity**: Low
+**Discovered**: 2026-12-21
+**Resolved**: 2026-12-21
+**Symptom**: site.contact.addressLine said "906/907 International Wealth Center"; the 2026 company profile PDF and the 17 Dec copy pack say "908".
+**Root Cause**: The site copy was out of date.
+**Workaround**: None needed.
+**Fix**: The owner confirmed 908 in chat. main already carried it (commit 7684b1c, "Change the office address to 908 International Wealth Center"); this branch was rebased onto it.
+**Regression Test**: tests/e2e/seo.spec.ts checks /contact publishes a street address; the unit number itself is content.
+
+## ISSUE-007: The four case studies added on 2026-12-21 have no cover image
+**Status**: Accepted Risk
+**Severity**: Low
+**Discovered**: 2026-12-21
+**Symptom**: Travel Nexus, Masti Tours, the website recovery and Nitya Travels show as text-only cards; sharing uses the drawn title card.
+**Root Cause**: No suitable wide images were supplied; the migration does not upload media.
+**Workaround**: Add a cover in /admin (Case studies → Cover image, about 1600 × 900). No code change needed.
+**Fix**:
+**Regression Test**: tests/e2e/work.spec.ts already checks og:image falls back for every case study.

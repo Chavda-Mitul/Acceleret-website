@@ -13,6 +13,9 @@ import { ProcessDrawing } from "@/components/diagrams/ProcessDrawing";
 import { stages, type StageId } from "@/content/process";
 import { Work } from "@/components/home/Work";
 import { CtaBand } from "@/components/CtaBand";
+import { TrustBlock } from "@/components/international/TrustBlock";
+import { TimeZones } from "@/components/international/TimeZones";
+import { Faq } from "@/components/international/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/schema";
 
@@ -38,12 +41,15 @@ export default function HomePage() {
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd()} />
       <Hero />
+      <TrustBlock />
       <ProblemScene />
       <TaglineBand />
       <StreetScene />
       <ServicesJourney diagrams={serviceDiagrams} />
       <ProcessHome drawing={<ProcessDrawing layout="wide" engineer />} stack={processStack} />
+      <TimeZones compact />
       <Work />
+      <Faq short />
       <CtaBand />
     </>
   );

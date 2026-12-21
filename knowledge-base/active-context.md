@@ -1,27 +1,28 @@
 ## Current Status
-**Last Updated**: 2026-10-14
-**Last Agent Session**: Launched acceleret.com on VPS1, verified public/CMS/contact behavior and prepared owner-merge CI/CD PR #13.
-**Test Suite Status**: Local and GitHub typecheck/lint/migrations/build pass; full browser suite 87 passed with nine intentional skips. Ten deployment regressions, Python compilation, shell syntax, actionlint and live HTTP/browser checks pass. The PR reruns full checks for the final helper changes.
+**Last Updated**: 2026-12-21
+**Last Agent Session**: Implemented the founder-confirmed international buyer changes (copy, trust block, time zones, FAQ, Google Calendar booking CTA, founders, Kliently) and a content migration adding four case studies and removing three Innodify quotes. Not committed or deployed.
+**Test Suite Status**: Local typecheck and lint pass; production build passes (an agent-run build first stops on the Next.js security notice, ISSUE-005, then passes on re-run); full Playwright suite 103 passed with nine intentional skips. Migration verified on production-shaped, fresh, re-run and rolled-back local databases. Production is still on c85295c20aea5c3132cfa5765c80dcde22633ec1 (verified 2026-10-14).
 
 ## In Progress
-- [x] Establish baseline checks and isolated server provisioning.
-- [x] Deploy the current main SHA 61f6d1c4212ce94fec3f5e4c7078f9b7729dba79 over HTTPS.
-- [x] Configure acceleret.com DNS/HTTPS, persistent uploads/contact storage, private CMS bootstrap and nightly backups.
-- [x] Add GitHub validation and gated main deployment in PR #13.
-- [ ] Owner merge of PR #13 and first GitHub-originated deployment; the initial restricted-SSH deployment already succeeded.
+- [x] Hosting, HTTPS, backups and CI/CD (2026-10-14; see changelog).
+- [x] International copy, booking CTA, FAQ, founders, Kliently, four case studies (working tree, 2026-12-21).
+- [ ] Commit the 2026-12-21 changes on a branch, open a PR, owner merges; then verify the Deploy VPS1 job, the release header, the four new case studies and the cleared quotes on https://acceleret.com.
 
 ## Blocked On
-- External email/webhook delivery credentials have not been supplied. LEADS_FILE=1 persists requests, with an actual receipt verified; no email delivery is claimed.
-- Owner-managed PR merge is the remaining activation step for CI/CD, per docs/go-live.md. PR: https://github.com/Chavda-Mitul/Acceleret-website/pull/13.
+- External email/webhook delivery credentials have not been supplied. LEADS_FILE=1 persists requests, with an actual receipt verified; no email delivery is claimed. The site now promises a reply within one business day, so someone must read support@ and the leads file daily.
 
 ## Decisions Needed
-- Owner-managed PR merge remains the repository's documented process; main auto-deployment starts only after merge.
+- Whether to schedule a tested Next.js security upgrade (ISSUE-005).
+- Cover images for the four new case studies (ISSUE-007), if wanted.
 
 ## Next Steps (for the next agent session)
-1. Check PR #13's latest full CI result, then obtain the owner's merge or explicit authorization to merge it.
-2. After merge, inspect the actual Deploy VPS1 job and public X-Acceleret-Release header; do not infer automatic deployment from PR checks alone.
-3. Configure an approved contact email/webhook provider when credentials are available and verify real provider delivery separately.
+1. Read content.md before any copy change; publish only confirmed facts.
+2. After the PR merges, check the main workflow and live site as in deployment.md, plus /case-studies (11 studies, new four first) and that no case-study quote mentions Innodify.
+3. Growth layer from the copy pack, not started: dedicated service pages (CRM, ERP, automation) and industry pages (travel, jewellery, real estate).
+4. Configure an approved contact email/webhook provider when credentials are available and verify real provider delivery separately.
+5. Continue private off-host backup copies and inspect available disk before releases.
 
 ## Do Not Touch
 - Other VPS1 containers, data, Nginx hosts and credentials.
 - Existing CMS data or uploaded images during updates.
+- Partner names (Sai World Travels, Tramily, Dream Vista, Sumit Saluja) stay off the site.

@@ -1,0 +1,257 @@
+/* ------------------------------------------------------------------
+   For buyers outside India: the trust block under the hero, working
+   across time zones, the FAQ, and the booking panel on /contact.
+   Same tokens as the rest of the site: deep blue, mist panels, Kalam
+   for the engineer's notes and numbers.
+   ------------------------------------------------------------------ */
+
+.trust,
+.zones,
+.faq {
+  position: relative;
+}
+
+/* ---------------------------------------------------------------- trust */
+
+.trust__inner {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+.trust__body {
+  margin-top: 1.25rem;
+  max-width: 44rem;
+}
+
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* fixed counts, so five facts never leave one alone on a row at desktop widths */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+@media (min-width: 1080px) {
+  .facts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.facts__item {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  padding: 1.25rem 1.25rem 1.35rem;
+  border-radius: 18px;
+  background: var(--mist);
+  border: 1px solid var(--mist-2);
+}
+.facts__value {
+  font-family: var(--font-hand);
+  font-size: 2.1rem;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--deep);
+}
+.facts__label {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------- time zones */
+
+.zones__inner {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .zones__inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+.zones__body {
+  margin-top: 1.25rem;
+  max-width: 38rem;
+  color: var(--ink-2);
+}
+.zones__card {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 24px;
+  background: var(--deep);
+  color: #fff;
+}
+.zones__hours {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--sky-2);
+}
+.zones__table {
+  width: 100%;
+  margin-top: 1.25rem;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.zones__table th,
+.zones__table td {
+  padding: 0.8rem 0;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+  border-bottom: 1px solid rgb(168 188 255 / 0.25);
+}
+.zones__table thead th {
+  padding-top: 0;
+  font-size: 0.875rem;
+  color: var(--sky);
+}
+.zones__table tbody th {
+  padding-right: 1rem;
+  color: #fff;
+}
+.zones__table td {
+  color: var(--sky-2);
+}
+.zones__zone {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--sky);
+}
+.zones__message {
+  margin: 1.25rem 0 1.5rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--sky-2);
+}
+.zones__card .btn {
+  --btn-bg: #fff;
+  --btn-fg: var(--deep);
+  --btn-bd: #fff;
+}
+.zones__card .btn:hover {
+  --btn-bg: var(--sky-2);
+  --btn-bd: var(--sky-2);
+}
+
+/* ---------------------------------------------------------------- FAQ */
+
+.faq__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.faq__list {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  max-width: 56rem;
+  border-top: 1px solid var(--rule);
+}
+.faq__item {
+  border-bottom: 1px solid var(--rule);
+}
+.faq__q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  line-height: 1.35;
+  color: var(--ink);
+  list-style: none;
+  cursor: var(--cursor-hand);
+}
+.faq__q::-webkit-details-marker {
+  display: none;
+}
+.faq__q:hover {
+  color: var(--electric-ink);
+}
+/* A plus that turns into a minus. */
+.faq__mark {
+  position: relative;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+.faq__mark::before,
+.faq__mark::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: var(--electric);
+  transition: transform 0.3s var(--ease-out);
+}
+.faq__mark::after {
+  transform: rotate(90deg);
+}
+.faq__item[open] .faq__mark::after {
+  transform: rotate(0deg);
+}
+.faq__a {
+  max-width: 46rem;
+  padding-bottom: 1.4rem;
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------- contact booking panel */
+
+.book-panel {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 24px;
+  background: var(--deep);
+  color: #fff;
+}
+/* outranks `main :is(h1, h2, …)` in scenes.css, which colours headings deep blue */
+.book-panel .book-panel__title {
+  color: #fff;
+}
+.book-panel p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--sky-2);
+}
+.book-panel .btn {
+  --btn-bg: #fff;
+  --btn-fg: var(--deep);
+  --btn-bd: #fff;
+}
+.book-panel .btn:hover {
+  --btn-bg: var(--sky-2);
+  --btn-bd: var(--sky-2);
+}
+.contact__write {
+  margin-bottom: 1rem;
+}
+/* Single column: booking comes before the form. */
+@media (max-width: 899px) {
+  .contact__reach {
+    order: -1;
+  }
+}
+.reach-promise {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------- team links */
+
+.person__link {
+  display: inline-flex;
+  margin-top: 0.6rem;
+}

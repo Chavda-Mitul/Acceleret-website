@@ -54,7 +54,7 @@ export function organizationJsonLd() {
     address: postalAddress(),
     areaServed: "IN",
     knowsAbout: services.map((s) => s.title),
-    founder: founders().map((p) => ({ "@type": "Person", name: p.name })),
+    founder: founders().map((p) => ({ "@type": "Person", name: p.name, ...(p.linkedin ? { sameAs: p.linkedin } : {}) })),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
@@ -203,6 +203,7 @@ export function teamJsonLd() {
         name: p.name,
         jobTitle: p.role,
         description: p.line,
+        ...(p.linkedin ? { sameAs: p.linkedin } : {}),
         worksFor: organizationRef,
       })),
   };

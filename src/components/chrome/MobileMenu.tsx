@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site, whatsappHref } from "@/content/site";
 import { isActive } from "./NavLinks";
 import { Logo } from "./Logo";
+import { BookingLink } from "@/components/BookingLink";
 
 export function MobileMenuButton({ onClick, open = false }: { onClick?: () => void; open?: boolean }) {
   return (
@@ -90,10 +91,10 @@ export function MobileMenu() {
           </ol>
         </nav>
         <div className="wrap mobile-menu__foot">
-          <Link href={site.primaryCta.href} onClick={close} className="btn btn-inverse">
-            {site.primaryCta.label}
+          <BookingLink onClick={close} className="btn btn-inverse">
+            {site.primaryCtaLong}
             <span className="btn-node" aria-hidden />
-          </Link>
+          </BookingLink>
           <div className="mobile-menu__contact">
             <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
             {wa ? (

@@ -31,6 +31,8 @@ DNS is an A record for @ to 195.35.6.248; the owner added it during launch and t
 
 An initial post-launch backup was privately copied to the owner's PC on 2026-10-14. pg_restore successfully read the database archive manifest. This establishes archive readability, not a destructive database restore drill. Continue making off-host copies under an approved retention/storage plan.
 
+The existing certbot timer renews the acceleret.com/www certificate. A scoped `certbot renew --dry-run --cert-name acceleret.com --non-interactive` completed successfully on 2026-10-14; the backup and certificate timers were both active after the first automatic release.
+
 To inspect the current release as the deployment account: `ssh acceleret-deploy@195.35.6.248 status`. General shell access is rejected. The operator's existing root SSH access is separate.
 
 For manual application rollback, an operator must inspect current.json and the matching history, start the retained previous app container, health-check its loopback port, restore its known proxy configuration, run nginx -t, reload Nginx, then record the new current state. Do not automatically reverse migrations: restoring a database can discard edits received since the backup and requires a deliberate recovery decision.
@@ -45,6 +47,8 @@ For manual application rollback, an operator must inspect current.json and the m
 
 ## How it is tested
 `python -m unittest discover -s deploy/vps -p '*_test.py' -v` covers command rejection, archive containment, port alternation, proxy validation/rollback and waiting for the exact HTTPS release. Python compilation and shell syntax checks cover the installed helpers. Live verification observed all nine public pages, seven case-study pages and original covers, administrator login and denied unauthenticated creation, HTTPS redirects, 404, robots/sitemap, and one labelled contact receipt in persistent storage. All 58 pre-existing containers retain their IDs, start times, images, configuration hashes and running states. See active-context.md for release identity and CI status.
+
+These live checks were repeated after GitHub automatically deployed c85295c20aea5c3132cfa5765c80dcde22633ec1. CMS counts remained one user, seven case studies and zero blog posts; the original labelled contact receipt remained present exactly once. All 58 unrelated containers again matched their pre-launch baseline.
 
 ## Related documentation
 [CI/CD](ci-cd.md), [Architecture](architecture.md), [Security](security.md), [Testing](testing.md), [Known issues](known-issues.md).

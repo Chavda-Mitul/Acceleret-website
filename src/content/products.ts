@@ -21,13 +21,13 @@ export const productsIntro = "Alongside custom work, we build products of our ow
 
 export const products: Product[] = [
   {
-    name: "Travel CRM",
-    /** Placeholder logo until the real one is supplied. */
-    logo: "/products/travel-crm.svg",
-    url: "",
-    line: "A CRM for travel agencies, built inside a working agency with the people who run it. Enquiries, quotes, bookings, payments and follow-ups in one place.",
+    /** Named and described as in daily use: confirmed by the founders, 21 Dec 2026. */
+    name: "Kliently",
+    /** No logo file supplied yet, so the name is shown as a wordmark. */
+    logo: "",
+    url: "https://kliently.in",
+    line: "Kliently is our CRM for travel agencies, built inside a working agency whose team uses it every day. Enquiries, quotes, portal prices, bookings and payments in one place.",
     flow: ["Enquiries", "Quotes", "Bookings", "Payments", "Follow-ups"],
-    pending: true,
   },
 ];
 

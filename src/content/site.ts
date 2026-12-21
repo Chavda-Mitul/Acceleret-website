@@ -30,10 +30,18 @@ export const site = {
     { label: "Privacy", href: "/privacy" },
   ] satisfies NavItem[],
 
-  /** Primary CTA everywhere (brief §1). */
-  primaryCta: { label: "Book a walkthrough", href: "/contact" },
+  /**
+   * Primary CTA everywhere: the founders' Google Calendar booking page, which
+   * shows each visitor the open slots in their own time zone. Opens in a new tab
+   * (src/components/BookingLink.tsx). The contact form stays at /contact.
+   */
+  primaryCta: { label: "Book a call", href: "https://calendar.app.google/MKBYRMV8bK42tfZb7" },
   /** Long form of the CTA, used where there is room. */
-  primaryCtaLong: "Book a 30-minute operations walkthrough",
+  primaryCtaLong: "Book a 30-minute call",
+  /** The hours set on the booking page, in India time. Keep in step with Google Calendar. */
+  callHours: "Monday to Saturday, 8:00am to 2:00am India time",
+  /** Reply time promised for email, WhatsApp and the contact form. */
+  replyPromise: "We reply within one business day.",
 
   contact: {
     email: "support@acceleret.com",
@@ -53,9 +61,9 @@ export const site = {
   },
 
   ctaBand: {
-    heading: "Tell us what runs on WhatsApp and Excel today.",
-    sub: "A 30-minute call. We'll tell you what we'd build and what we wouldn't.",
-    button: "Book a walkthrough",
+    heading: "Tell us what runs on WhatsApp, email and Excel today.",
+    sub: "Book a 30-minute call with a founder, in your time zone. We'll tell you what we'd build, what we wouldn't, and whether it's worth building at all.",
+    button: "Book a 30-minute call",
   },
 
   copyright: "© 2026 Acceleret. Built in Surat.",
