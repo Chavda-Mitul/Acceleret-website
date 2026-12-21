@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-21 — Trust block: "Hundreds / projects delivered" replaces "20+ systems shipped"
+**What**: The first item in the home page's trust block now reads "Hundreds / projects delivered" instead of "20+ systems shipped".
+**Why**: The founder withdrew the count, because "20 systems in 5 years" undersells the work. "Hundreds" counts every website, app, automation and bot delivered since 2020 under Techgeekz, Innodify and Acceleret, and the founder confirmed it on 2026-12-21. "Projects" is used rather than "systems" so the claim stays accurate.
+**Impact**: A copy-only change to one trust fact; layout and the other four facts are unchanged. The value is 8 characters, shorter than the existing "Since 2020". content.md now lists any count of systems as declined.
+**Files Changed**: src/content/international.ts, tests/e2e/international.spec.ts, knowledge-base/content.md, changelog.md, active-context.md
+**Tests**: international.spec.ts now checks for the "Hundreds" fact and fails if "systems shipped" appears in the trust block. typecheck and lint pass. On a throwaway PostgreSQL 17 cluster in %TEMP% (port 55432, acceleret_test), `NODE_ENV=production npm run build:prod` (migrations and production build) passed on its first run. The trust-block test passed on desktop and mobile-360 (2/2). The full suite was not run locally because this is a one-string copy change; the PR and merged-main CI runs cover it.
+**Commit**: the PR commit on branch trust-hundreds-projects
+
+- package-lock.json is left out: the local npm 10.8.2 strips the `libc` fields again (as in the 16.4.5 upgrade entry below).
+
 ## 2026-12-21 — Update Payload to 3.91.0 and patch audited dependencies
 **What**: Moved payload and every @payloadcms/* package from 3.90.2 to 3.91.0 and updated flagged transitive packages inside their declared ranges. No application code, configuration, migration or generated file changed.
 **Why**: ISSUE-009: `npm audit` listed 31 advisories after the Next.js upgrade, including a critical one (cross-spawn) and nodemailer and undici advisories in code the server runs.

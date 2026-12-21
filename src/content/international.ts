@@ -10,7 +10,7 @@ export const trust = {
   heading: "Built in Surat. Now onboarding international clients.",
   body: "Custom CRM, ERP and automation for operations teams in India, North America, the UK, Europe and the Gulf that have outgrown spreadsheets, chat threads and off-the-shelf software. Founder-led delivery, working software every week, and the code and data are yours.",
   facts: [
-    { value: "20+", label: "systems shipped" },
+    { value: "Hundreds", label: "projects delivered" },
     { value: "Since 2020", label: "building software" },
     { value: "25+", label: "people in Surat" },
     { value: "NDA", label: "signed before discovery, ours or yours" },

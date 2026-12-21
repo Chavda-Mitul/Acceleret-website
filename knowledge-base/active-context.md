@@ -10,8 +10,9 @@
 - [x] Next.js 16.4.5 security upgrade (PR #21, branch claude/next-security-upgrade-93aa8b).
 - [x] Owner merged PR #21 (squash 4f7fd26, 2026-12-21).
 - [ ] Confirm the Deploy VPS1 job and that the X-Acceleret-Release header matches the merge commit.
-- [x] Payload 3.91.0 and in-range dependency updates for ISSUE-009 (branch claude/dependency-advisories, PR open for the owner).
+- [x] Payload 3.91.0 and in-range dependency updates for ISSUE-009 (PR #22, squash-merged as cbcb5fa, 2026-12-21).
 - [ ] Update the production Node image to 22.24.0 or newer on VPS1 (ISSUE-010; operator work), then move Payload to 3.92.1+ for undici 7.30.1 (rest of ISSUE-009).
+- [ ] Trust block "Hundreds / projects delivered" (branch trust-hundreds-projects from main 4f7fd26, 2026-12-21). typecheck, lint, the production build and the trust-block e2e (desktop and mobile) pass locally. Committed and pushed; PR open for the owner to merge. After merging, check that acceleret.com no longer shows "systems shipped".
 
 ## Blocked On
 - External email/webhook delivery credentials have not been supplied. LEADS_FILE=1 persists requests, with an actual receipt verified; no email delivery is claimed. The site now promises a reply within one business day, so someone must read support@ and the leads file daily.
