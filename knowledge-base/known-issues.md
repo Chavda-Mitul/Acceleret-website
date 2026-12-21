@@ -40,3 +40,24 @@
 **Workaround**: Enforce HTTPS cookie flags at the exact site's proxy.
 **Fix**: Added proxy_cookie_flags for payload-token with secure, httponly and samesite=lax. A repeated real login verifies Secure and HttpOnly; unauthenticated creation remains 403.
 **Regression Test**: Live HTTP verification asserts actual Set-Cookie flags. No automated unit test added because this is Nginx configuration only; nginx -t and actual allowed/denied HTTP requests verified the behavior.
+
+## ISSUE-008: Next.js 16.4.0 is affected by published security advisories
+**Status**: Resolved
+**Severity**: Critical
+**Discovered**: 2026-12-21
+**Resolved**: 2026-12-21
+**Symptom**: An agent-run `next build` stopped once with "SecurityFatalError: Your version of Next.js is affected by a known security vulnerability" (tracked as ISSUE-005 on branch international-buyer-copy). CI and the VPS deploy were not blocked, but production ran the affected version.
+**Root Cause**: next@16.4.0 is in the vulnerable range of ten npm advisories: GHSA-2464-fhr4-w9xw and GHSA-673q-mjm6-r5xr (critical, unauthenticated RCE in image optimisation with SVGs and in `use cache` functions returning typed arrays), GHSA-p3m5-59mp-jv5r (high, Server Actions DoS), and seven moderate ones that are fixed only in 16.4.5 (GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385, GHSA-rhh4-g77r-r9qj, GHSA-vvgp-ww4w-46vf). Whether production was exploitable was not assessed. Next's build reminder (node_modules/next/dist/lib/upgrade/nudge.js, with the default `experimental.agentUpgrade: 'security'`) checks these advisories.
+**Workaround**: None needed after the fix.
+**Fix**: Upgraded next, eslint-config-next and @next/third-parties to 16.4.5. The npm advisory bulk endpoint reports none for that version, and the first agent-run build passes without the notice.
+**Regression Test**: None automated. The production build and the full Playwright suite (112 passed, 34 skipped, the same as before) cover the upgrade. Re-check `npm audit` whenever Next.js changes.
+
+## ISSUE-009: npm audit still reports advisories outside Next.js
+**Status**: Open
+**Severity**: High
+**Discovered**: 2026-12-21
+**Symptom**: After the Next.js upgrade, `npm audit` lists 31 advisories (1 critical, 8 high, 21 moderate, 1 low); none of them are in next.
+**Root Cause**: They come from Payload 3.90.2's packages (audit points to fixes in 3.91.0 to 3.97.0 for db-postgres, email-nodemailer and plugin-seo) and from transitive packages: nodemailer, undici, happy-dom through @lexical/headless, dompurify through monaco-editor, ws, zod, fast-uri, semver, minimatch, esbuild through drizzle-kit, cross-spawn (Windows-only command injection) and typescript-eslint tooling.
+**Workaround**: None yet. Which of them are reachable in production has not been assessed.
+**Fix**:
+**Regression Test**: Run `npm audit` after the dependency update.
