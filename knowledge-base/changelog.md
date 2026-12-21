@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-21 — GitHub deploys reach VPS1 again; PR #25 went live without SES credentials
+**What**: Recorded that GitHub's Deploy VPS1 job works again (ISSUE-011 resolved) and that it deployed b53fbcd (PR #25, contact-form email through SES) at 13:07–13:11 UTC.
+**Why**: The notes still said every merge needed a manual deploy. Merging #25 deployed it automatically, before the owner had added the SES SMTP credentials to app.env.
+**Impact**: b53fbcd went live without SES_SMTP_USER and SES_SMTP_PASS, so it wrote only the leads file. The owner then created IAM user `acceleret-website-ses-smtp` (SMTP credentials, group AWSSESSendingGroupDoNotRename) and added both values to app.env himself (checked by count, format and length only). This notes change is the release that loads them.
+**Files Changed**: knowledge-base/changelog.md, known-issues.md, deployment.md, ci-cd.md, active-context.md, security.md
+**Tests**: No automated test added because only documentation changed. Checked live on b53fbcd: X-Acceleret-Release b53fbcd02b27abdd35df6541f40670239b557312; /, /contact, /case-studies, /blog, /services, /team, /admin/login and /sitemap.xml return 200 and an unknown path 404; the container is running with 0 restarts and no error lines (Payload's existing "No email adapter" warning concerns admin password resets); app.env has LEADS_FILE=1, LEADS_TO_EMAIL=support@acceleret.com and an @acceleret.com sender, and no SES credentials yet (checked by line counts, no values read).
+**Commit**: this PR
+
+- Deploy VPS1 results on main: f2637c8 failed (07:58 UTC re-run), 4f7fd26 failed (08:34), cbcb5fa failed (09:50); 5aadeb1 succeeded (10:38, already serving the manual deploy), bba3f92 (10:52) and b53fbcd (13:07). The cause of the timeouts was not found; nothing was changed on VPS1.
+- Disk after the sixth release of the day: 19 GiB free of 96 GiB (81% used).
+
 ## 2026-12-21 — Contact form emails every enquiry to support@ through Amazon SES
 **What**: Each walkthrough request is now emailed through Amazon SES (SMTP, ap-south-1) to support@acceleret.com, with Reply-To set to the enquirer, and still written to the leads file as the backup copy. Resend support is removed.
 **Why**: Founder's request, relayed by the HQ session (ISSUE-001 here, ISSUE-002 in HQ): Muse checks support@ ten times a day and reports new enquiries on WhatsApp, but website enquiries only reached the leads file. SES already sends for acceleret.com (the newsletter).
