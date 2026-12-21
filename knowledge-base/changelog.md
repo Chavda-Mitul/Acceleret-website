@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-21 — Fix the flaky pencil test
+**What**: The pencil test in tests/e2e/site.spec.ts now presses the mouse again until the page responds, instead of pressing once right after loading.
+**Why**: It failed on GitHub for main 3d6f3ee (ISSUE-012), which skipped that commit's deploy until the job was re-run.
+**Impact**: Test-only; no site code changed. The test can take a few seconds longer on a slow machine, up to 15 s for the press.
+**Files Changed**: tests/e2e/site.spec.ts, knowledge-base/changelog.md, known-issues.md, testing.md, active-context.md
+**Tests**: Reproduced on a CPU throttled 4× with a temporary spec (moved to the Recycle Bin afterwards): pressing once right after load failed 8/8, pressing until the page takes it passed 8/8, twice. The fixed test passed 10/10 unthrottled, all of site.spec.ts passed (57 passed, 5 skipped), and typecheck and lint pass. The production build was reused: no code has changed since b53fbcd.
+**Commit**: this PR
+
 ## 2026-12-21 — Contact-form email confirmed live (ISSUE-001 resolved)
 **What**: Verified that a real enquiry from acceleret.com/contact reaches the inbox behind support@acceleret.com, with Reply-To set to the enquirer, and marked ISSUE-001 resolved.
 **Why**: The task was done only when a live enquiry arrived in support@ (the founder's request, via the HQ session).
