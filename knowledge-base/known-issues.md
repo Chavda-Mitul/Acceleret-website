@@ -108,3 +108,14 @@
 **Workaround**: None in the repository. The image digest lives in the root-owned server configuration that provision.py writes, so changing it is VPS operator work.
 **Fix**:
 **Regression Test**: None yet. After the image changes, `docker exec <app container> node -v` on VPS1 and the CI run should report the new version. CI's `node-version: "22"` already picks the newest 22.x. The local machine (Node 24.18.0) is below Payload 3.92's floor too.
+
+## ISSUE-011: GitHub's Deploy VPS1 job cannot reach VPS1 over SSH
+**Status**: Open
+**Severity**: Medium
+**Discovered**: 2026-12-21
+**Symptom**: For every merge to main since PR #20, Production checks pass but Deploy VPS1 fails at its first step with `ssh: connect to host 195.35.6.248 port 22: Connection timed out` (exit 255); a re-run fails the same way. Nothing reaches the server, so production stays on the previous release. The last successful automatic deploy was db3ceab on 2026-12-14.
+**Root Cause**: Not confirmed. A read-only inspection of VPS1 on 2026-12-21 found nothing on the host blocking SSH: ufw allows 22/tcp from anywhere (its only change since 2026-12-14, on 2026-12-16, opened 8443 for another app); fail2ban's sshd jail has no bans; sshd listens on 0.0.0.0:22 and [::]:22 with its configuration unchanged since August; there is no extra iptables, nftables or ipset filtering beyond Docker's own rules. Neither the kernel's UFW block log nor the sshd journal shows any trace of the runner's attempts (13:18 and 13:28 IST), so the packets never arrive. The owner's PC connects on port 22 normally. The likeliest cause is a filter upstream of the host, such as the hosting provider's VPS firewall (the hostname srv1922603 suggests Hostinger hPanel), or a routing problem between GitHub-hosted runners and the provider.
+> ⚠️ Needs verification in the provider's control panel.
+**Workaround**: After the PR's checks pass and it is merged, deploy from an operator machine with root SSH: `ssh root@195.35.6.248 '/usr/local/sbin/acceleret-deploy "deploy <full 40-character main SHA>"'`. It is the same helper the workflow calls (backup, migrations, build, health checks, promotion); then confirm the X-Acceleret-Release header. See deployment.md.
+**Fix**:
+**Regression Test**: None automated (infrastructure). A successful Deploy VPS1 job on the next main run, or a re-run of the latest main run, confirms the fix.
