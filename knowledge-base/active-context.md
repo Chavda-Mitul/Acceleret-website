@@ -1,12 +1,12 @@
 ## Current Status
 **Last Updated**: 2026-12-21
-**Last Agent Session**: On branch international-buyer-copy (PR open for the owner), implemented the founder-confirmed international buyer changes (copy, trust block, time zones, FAQ, Google Calendar booking CTA, founders, Kliently) and a content migration adding four case studies and removing three Innodify quotes. Not committed or deployed.
-**Test Suite Status**: Local typecheck and lint pass; production build passes (an agent-run build first stops on the Next.js security notice, ISSUE-005, then passes on re-run); full Playwright suite 130 passed with 34 intentional skips on the branch rebased onto main (db3ceab). Migration, including the four cover uploads, verified on production-shaped, fresh, re-run and rolled-back local databases. Production is still on c85295c20aea5c3132cfa5765c80dcde22633ec1 (verified 2026-10-14).
+**Last Agent Session**: On branch international-buyer-copy (PR open for the owner), implemented the founder-confirmed international buyer changes (copy, trust block, time zones, FAQ, Google Calendar booking CTA, founders, Kliently) and a content migration adding four case studies and removing three Innodify quotes, with designed covers. Committed and pushed; not merged or deployed.
+**Test Suite Status**: Local typecheck and lint pass; production build passes (an agent-run build first stops on the Next.js security notice, ISSUE-005, then passes on re-run); full Playwright suite 130 passed with 34 intentional skips on the branch rebased onto main (db3ceab). Migration, including the four cover uploads, verified on production-shaped, fresh, re-run and rolled-back local databases. Production follows main (db3ceab at branch time); this branch is not deployed until the owner merges it.
 
 ## In Progress
 - [x] Hosting, HTTPS, backups and CI/CD (2026-10-14; see changelog).
-- [x] International copy, booking CTA, FAQ, founders, Kliently, four case studies (working tree, 2026-12-21).
-- [ ] Commit the 2026-12-21 changes on a branch, open a PR, owner merges; then verify the Deploy VPS1 job, the release header, the four new case studies and the cleared quotes on https://acceleret.com.
+- [x] International copy, booking CTA, FAQ, founders, Kliently, four case studies with covers (branch international-buyer-copy, 2026-12-21).
+- [ ] Owner reviews and merges the international-buyer-copy PR; then verify the Deploy VPS1 job, the release header, the four new case studies and the cleared quotes on https://acceleret.com.
 
 ## Blocked On
 - External email/webhook delivery credentials have not been supplied. LEADS_FILE=1 persists requests, with an actual receipt verified; no email delivery is claimed. The site now promises a reply within one business day, so someone must read support@ and the leads file daily.
