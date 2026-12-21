@@ -35,6 +35,8 @@ The existing certbot timer renews the acceleret.com/www certificate. A scoped `c
 
 To inspect the current release as the deployment account: `ssh acceleret-deploy@195.35.6.248 status`. General shell access is rejected. The operator's existing root SSH access is separate.
 
+**Manual deploy (used while ISSUE-011 blocks GitHub's job).** From an operator machine with root SSH, once the merge is on main: `ssh root@195.35.6.248 '/usr/local/sbin/acceleret-deploy "deploy <full 40-character main SHA>"'`. The action and SHA must be one quoted argument; unquoted, the helper exits with "Pass exactly one command argument" before doing anything. It takes about five minutes and keeps every safeguard above (it still refuses a SHA that is not the current main). Afterwards, check that `curl -sI https://acceleret.com/` reports the new X-Acceleret-Release and that the pages load.
+
 For manual application rollback, an operator must inspect current.json and the matching history, start the retained previous app container, health-check its loopback port, restore its known proxy configuration, run nginx -t, reload Nginx, then record the new current state. Do not automatically reverse migrations: restoring a database can discard edits received since the backup and requires a deliberate recovery decision.
 
 ## Known gotchas
@@ -44,6 +46,8 @@ For manual application rollback, an operator must inspect current.json and the m
 - The first admin is provisioned privately from root-only admin.json before routing public requests. Its credential must be shared through a private channel.
 - Retaining all releases and backups consumes disk. The deploy command refuses to start with less than 6 GiB free. No cleanup is authorized by this workflow.
 - Existing unrelated Nginx protocol/OCSP warnings predate this change; successful nginx -t is required.
+- Since 2026-12-21 GitHub-hosted runners cannot open SSH to VPS1 (ISSUE-011), so merges are deployed manually as above.
+- Disk on 2026-12-21, before that day's four releases: 28 GiB free of 96 GiB (72% used). Every release and backup is retained, so watch the 6 GiB floor.
 
 ## How it is tested
 `python -m unittest discover -s deploy/vps -p '*_test.py' -v` covers command rejection, archive containment, port alternation, proxy validation/rollback and waiting for the exact HTTPS release. Python compilation and shell syntax checks cover the installed helpers. Live verification observed all nine public pages, seven case-study pages and original covers, administrator login and denied unauthenticated creation, HTTPS redirects, 404, robots/sitemap, and one labelled contact receipt in persistent storage. All 58 pre-existing containers retain their IDs, start times, images, configuration hashes and running states. See active-context.md for release identity and CI status.
