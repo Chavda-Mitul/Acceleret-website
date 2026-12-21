@@ -4,7 +4,8 @@ The site is live at **https://acceleret.com** on VPS1 as of 2026-10-14. The firs
 GitHub automatic deployment served merge commit `c85295c20aea5c3132cfa5765c80dcde22633ec1`,
 verified against its public release header. HTTP and www redirect to canonical HTTPS.
 The CMS, seven case studies, cover images and persistent contact receipt were verified
-again after that deployment. Email notifications remain unconfigured. For the current
+again after that deployment. Contact-form email goes through Amazon SES once its SMTP
+credentials are in the server env (ISSUE-001). For the current
 release, check the latest successful main workflow and the live X-Acceleret-Release header.
 
 Current operations are documented in [deployment.md](../knowledge-base/deployment.md)
@@ -24,7 +25,11 @@ check items only after direct verification or owner confirmation.
 - [x] VPS1 running Ubuntu 24.04, with isolated site containers and bounded build/runtime resources.
 - [x] DNS `A` record for `acceleret.com` to 195.35.6.248 (added by the owner); existing
       `www.acceleret.com` CNAME to acceleret.com. acceleret.in aliases were outside this task.
-- [ ] Resend account with acceleret.com verified (their DNS records added) and an API key.
+- [x] Amazon SES (ap-south-1) with acceleret.com verified, DKIM and MAIL FROM set, out of
+      the sandbox since 2026-12-11 (set up for the newsletter; seen in the SES console per its
+      knowledge base). Public DNS on 2026-12-21: `mailer.acceleret.com` has the SES SPF TXT and MX.
+- [ ] SES SMTP credentials for the website (their own IAM user) in
+      `/opt/acceleret/secrets/app.env`, then one real enquiry confirmed in support@.
 - [ ] The support@acceleret.com mailbox exists and someone reads it. Walkthrough requests
       and every public "email us" link go there.
 
@@ -36,7 +41,8 @@ The full template is in deploy-vps.md, step 4. What matters:
 |---|---|---|
 | `PAYLOAD_SECRET` | yes | Signs admin logins. |
 | `DATABASE_URI` | yes | Blog and case studies; `npm run build:prod` migrates before it builds. |
-| `RESEND_API_KEY` or `LEADS_WEBHOOK_URL` | for external notifications | Not configured. File delivery succeeds independently; no mailbox/provider delivery is claimed. |
+| `SES_SMTP_USER` and `SES_SMTP_PASS` | for email to support@ | Not set yet (ISSUE-001). Without them the form only writes the leads file; no mailbox delivery is claimed. |
+| `LEADS_WEBHOOK_URL` | optional | Not configured. |
 | `LEADS_FILE=1` | configured | A private persistent copy at `/opt/acceleret/shared/.data/leads.jsonl`; one labelled real browser submission was verified. |
 | `SMTP_PASS` | later | Only admin forgot-password emails use it; the user is the sole admin and chose to leave it empty. |
 

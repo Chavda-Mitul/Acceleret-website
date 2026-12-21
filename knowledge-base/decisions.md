@@ -62,6 +62,14 @@
 **Alternatives Considered**: 16.4.6 adds unrelated backports, including route-handler response compression. 16.5.x is a minor release with new features and needs its own review. `next upgrade --agent` is not needed for a same-major patch.
 **Consequences**: Each security release changes as little behaviour as possible, and minor upgrades stay a separate, deliberate task. The local npm 10.8.2 rewrites the lockfile without its `libc` fields, so make lockfile changes with npm 11 (`npx npm@11 install …`) or check the diff for that churn. npm 11.21 holds back package install scripts until they are approved, so run `npm rebuild` afterwards for a working local node_modules.
 
+## Decision: Contact-form email goes through Amazon SES SMTP, not Resend
+**Date**: 2026-12-21
+**Status**: Accepted
+**Context**: Enquiries must reach support@acceleret.com, which Muse (the founder's AI agent) checks ten times a day and reports on WhatsApp. The Resend channel in src/lib/leads.ts was never configured. Acceleret already runs Amazon SES in ap-south-1 for the newsletter (`Kaam kaaj/email marketing`): acceleret.com is verified with DKIM and a custom MAIL FROM, and the account left the sandbox on 2026-12-11. The founder asked for SES.
+**Decision**: Send through SES's SMTP endpoint (port 465, implicit TLS) with nodemailer, which Payload's email adapter already installs (10.6.9, now also a direct dependency, so nothing new is downloaded). The credentials are SMTP credentials of an IAM user of the website's own, kept in app.env. Resend support is removed. The leads file stays on as the backup copy, and the visitor sees the thank-you when any channel succeeds.
+**Alternatives Considered**: The SES API through @aws-sdk/client-sesv2 adds a large dependency for one message per enquiry. Signing SES API calls by hand (SigV4) is security-sensitive code to maintain. Reusing the newsletter's `listmonk-ses-smtp` IAM user couples the two: revoking one would stop the other. Keeping Resend next to SES leaves an unused, unconfigured provider.
+**Consequences**: One more secret in app.env, never in Git, chat or logs. Email depends on outbound port 465 from VPS1, which the newsletter's Listmonk on the same host already uses. A refused or failed email is logged as `[leads] channel failed` and the request survives in the leads file; the visitor is not told. Tests use a fake SES on loopback (tests/fake-ses.ts); plain SMTP is allowed only to a loopback host.
+
 ## Decision: Move Payload only as far as production's Node.js allows, and pin nothing by override
 **Date**: 2026-12-21
 **Status**: Accepted

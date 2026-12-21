@@ -32,6 +32,7 @@ Components: src/components/international/{TrustBlock,TimeZones,Faq}.tsx and src/
 - SplitHeading draws headings in on scroll; screenshots taken mid-animation show partial text.
 - The time-zone rows are hand-derived from 08:00–02:00 IST (UTC+5:30, no daylight saving).
 - The office is 908 International Wealth Center (confirmed 2026-12-21; known-issues.md ISSUE-006).
+- The phone stays +91 84900 27163 everywhere (decided 2026-12-21). The office postcode is 395007; the site does not show a postcode today and needs no change for it (both relayed from the founder by the HQ session, 2026-12-21).
 - Titles must be 20–60 characters and descriptions 120–160 (tests/e2e/seo.spec.ts). The home title fits the copy pack's international title into that limit.
 - Case-study tags drive the links between a case study and its service (`caseTags` in services.ts): use CRM, ERP, Automation, AI, Portal, Mobile app, Web app, Website, Platform, eCommerce or Integration where they apply.
 

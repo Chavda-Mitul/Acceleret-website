@@ -2,11 +2,11 @@
 **Status**: Open
 **Severity**: Medium
 **Discovered**: 2026-10-14
-**Symptom**: Production credentials for Resend or the leads webhook are not available in the repository.
-**Root Cause**: Provider configuration is external to source control and must be provisioned separately.
-**Workaround**: Source explicitly supports durable `.data/leads.jsonl` storage when LEADS_FILE=1. This does not prove email delivery.
-**Fix**:
-**Regression Test**: tests/e2e/site.spec.ts covers form submission with file delivery; provider acceptance needs a separate authorized delivery check.
+**Symptom**: Website enquiries reach only the private leads file on VPS1, so nothing arrives in support@acceleret.com. Since 2026-12-21 support@ is a Hostinger forwarder (no copy kept) to acceleret.official@gmail.com, which Muse (the founder's AI agent) checks ten times a day and reports on WhatsApp.
+**Root Cause**: Provider credentials live outside source control. Until 2026-12-21 the email channel was Resend, which was never set up.
+**Workaround**: LEADS_FILE=1 keeps every request in `/opt/acceleret/shared/.data/leads.jsonl`. This does not prove email delivery.
+**Fix**: Code merged to main on 2026-12-21 (branch `contact-email-ses`), not yet deployed: the form emails each enquiry through Amazon SES SMTP to support@ with Reply-To set to the enquirer, and still writes the file copy. Still needed, in order: the owner creates the website's SES SMTP credentials and adds SES_SMTP_USER and SES_SMTP_PASS to `/opt/acceleret/secrets/app.env`; a release is deployed after that; one labelled live enquiry is confirmed in the Gmail inbox support@ forwards to (check Spam too) with the right Reply-To. Mark this resolved only then. Forwarding breaks SPF at Gmail; the email still passes DMARC through SES's DKIM signature (d=acceleret.com, aligned with From website@acceleret.com) as long as the forwarder leaves the message unchanged. No SPF or DNS change is needed (changelog 2026-12-21).
+**Regression Test**: tests/e2e/contact-email.spec.ts (against a fake SES: delivery and Reply-To, the file copy when SES refuses, no header injection); tests/e2e/site.spec.ts (form flow).
 
 ## ISSUE-002: CMS bootstrap must be secured before public launch
 **Status**: Resolved
