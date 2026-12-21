@@ -16,6 +16,7 @@ import {
 } from "@/components/icons";
 import { SketchFrame } from "@/components/motion/SketchFrame";
 import { SplitHeading } from "@/components/motion/SplitHeading";
+import { BookingLink } from "@/components/BookingLink";
 
 export const metadata: Metadata = {
   title: seo.contact.title,
@@ -33,17 +34,29 @@ export default function ContactPage() {
     <>
       <JsonLd data={localBusinessJsonLd()} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])} />
-      <PageHero title={site.ctaBand.heading} lead={site.ctaBand.sub} note="the form takes a minute" />
+      <PageHero title={site.ctaBand.heading} lead={site.ctaBand.sub} note="pick a time, or write to us" />
 
-      <section className="contact" aria-label="Book a walkthrough">
+      <section className="contact" aria-label="Book a call or write to us">
         <div className="wrap contact__grid">
           <SketchFrame radius={28} seed={17} priority>
             <div className="contact__form">
+              <h2 className="t-h4 contact__write">Prefer to write? Tell us where enquiries, orders or approvals get stuck.</h2>
               <ContactForm />
             </div>
           </SketchFrame>
 
           <aside id="reach" className="contact__reach" aria-labelledby="reach-title">
+            <div className="book-panel">
+              <h2 className="t-h3 book-panel__title">Pick a time</h2>
+              <p>
+                {site.callHours}. The booking page shows the open slots in your own time zone, and every call gets a
+                Google Meet link.
+              </p>
+              <BookingLink className="btn">
+                {site.primaryCtaLong}
+                <span className="btn-node" aria-hidden />
+              </BookingLink>
+            </div>
             <SplitHeading id="reach-title" className="t-h4" sketch>
               Reach us directly
             </SplitHeading>
@@ -78,6 +91,7 @@ export default function ContactPage() {
                 </li>
               ) : null}
             </ul>
+            <p className="reach-promise">{site.replyPromise}</p>
             <div className="reach-social">
               {contact.linkedin ? (
                 <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Acceleret on LinkedIn">

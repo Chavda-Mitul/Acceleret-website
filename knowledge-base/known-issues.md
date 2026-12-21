@@ -41,16 +41,49 @@
 **Fix**: Added proxy_cookie_flags for payload-token with secure, httponly and samesite=lax. A repeated real login verifies Secure and HttpOnly; unauthenticated creation remains 403.
 **Regression Test**: Live HTTP verification asserts actual Set-Cookie flags. No automated unit test added because this is Nginx configuration only; nginx -t and actual allowed/denied HTTP requests verified the behavior.
 
+## ISSUE-005: Next.js 16.4.0 security notice stops agent-run builds
+**Status**: Resolved
+**Severity**: Medium
+**Discovered**: 2026-12-21
+**Resolved**: 2026-12-21
+**Symptom**: `npm run build` run by an AI coding agent compiles every route, then ends with "SecurityFatalError: Your version of Next.js is affected by a known security vulnerability" and exit code 1. Running the same command again succeeds.
+**Root Cause**: node_modules/next/dist/lib/upgrade/nudge.js stops a build when it detects an agent (or prompts a person at an interactive terminal outside CI) and the installed Next.js has a published advisory. In CI and the non-interactive VPS deploy it returns without stopping. The notice recommends upgrading Next.js.
+**Workaround**: Re-run the build. Do not run the upgrade command it prints without the owner's go-ahead: it changes a core dependency.
+**Fix**: Next.js was upgraded to 16.4.5, which has no published advisories (ISSUE-008). The first agent-run build now passes without the notice.
+**Regression Test**: None; this is upstream tooling behaviour. The underlying advisory needs a separate, tested Next.js upgrade.
+
+## ISSUE-006: Office address differs between the site and the company profile
+**Status**: Resolved
+**Severity**: Low
+**Discovered**: 2026-12-21
+**Resolved**: 2026-12-21
+**Symptom**: site.contact.addressLine said "906/907 International Wealth Center"; the 2026 company profile PDF and the 17 Dec copy pack say "908".
+**Root Cause**: The site copy was out of date.
+**Workaround**: None needed.
+**Fix**: The owner confirmed 908 in chat. main already carried it (commit 7684b1c, "Change the office address to 908 International Wealth Center"); this branch was rebased onto it.
+**Regression Test**: tests/e2e/seo.spec.ts checks /contact publishes a street address; the unit number itself is content.
+
+## ISSUE-007: The four case studies added on 2026-12-21 had no cover image
+**Status**: Resolved
+**Severity**: Low
+**Discovered**: 2026-12-21
+**Resolved**: 2026-12-21
+**Symptom**: Travel Nexus, Masti Tours, the website recovery and Nitya Travels showed as text-only cards; sharing used the drawn title card.
+**Root Cause**: No suitable wide images were supplied.
+**Workaround**: None needed.
+**Fix**: At the owner's request, four 1600 × 900 covers were designed in the site's style (src/migrations/covers/*.jpg) and the migration uploads each to Media when it creates the case study. The deploy's build container mounts shared/media, so the files persist.
+**Regression Test**: tests/e2e/international.spec.ts "the new case studies show their designed covers".
+
 ## ISSUE-008: Next.js 16.4.0 is affected by published security advisories
 **Status**: Resolved
 **Severity**: Critical
 **Discovered**: 2026-12-21
 **Resolved**: 2026-12-21
-**Symptom**: An agent-run `next build` stopped once with "SecurityFatalError: Your version of Next.js is affected by a known security vulnerability" (tracked as ISSUE-005 on branch international-buyer-copy). CI and the VPS deploy were not blocked, but production ran the affected version.
+**Symptom**: An agent-run `next build` stopped once with "SecurityFatalError: Your version of Next.js is affected by a known security vulnerability" (ISSUE-005). CI and the VPS deploy were not blocked, but production ran the affected version.
 **Root Cause**: next@16.4.0 is in the vulnerable range of ten npm advisories: GHSA-2464-fhr4-w9xw and GHSA-673q-mjm6-r5xr (critical, unauthenticated RCE in image optimisation with SVGs and in `use cache` functions returning typed arrays), GHSA-p3m5-59mp-jv5r (high, Server Actions DoS), and seven moderate ones that are fixed only in 16.4.5 (GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385, GHSA-rhh4-g77r-r9qj, GHSA-vvgp-ww4w-46vf). Whether production was exploitable was not assessed. Next's build reminder (node_modules/next/dist/lib/upgrade/nudge.js, with the default `experimental.agentUpgrade: 'security'`) checks these advisories.
 **Workaround**: None needed after the fix.
 **Fix**: Upgraded next, eslint-config-next and @next/third-parties to 16.4.5. The npm advisory bulk endpoint reports none for that version, and the first agent-run build passes without the notice.
-**Regression Test**: None automated. The production build and the full Playwright suite (112 passed, 34 skipped, the same as before) cover the upgrade. Re-check `npm audit` whenever Next.js changes.
+**Regression Test**: None automated. The production build and the full Playwright suite cover the upgrade: 112 passed and 34 skipped on db3ceab both before and after, and 130 passed and 34 skipped after merging f2637c8. Re-check `npm audit` whenever Next.js changes.
 
 ## ISSUE-009: npm audit still reports advisories outside Next.js
 **Status**: Open

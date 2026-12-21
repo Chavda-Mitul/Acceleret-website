@@ -177,7 +177,7 @@ function Form({
           </g>
         </svg>
         <h2 className="t-h3">Thanks{state.name ? `, ${state.name}` : ""}. We&apos;ve got it.</h2>
-        <p>Your request is with the team. We&apos;ll get back to you to set up the 30-minute walkthrough.</p>
+        <p>Your request is with the team. We&apos;ll reply within one business day to set up a 30-minute call.</p>
         <p className="form-success__more">
           Want to add something? Email{" "}
           <a className="prose-link" href={`mailto:${site.contact.email}`}>
@@ -284,11 +284,11 @@ function Form({
 
       <div className="lead-form__foot">
         <button type="submit" className="btn" disabled={pending}>
-          {pending ? "Sending…" : site.primaryCta.label}
+          {pending ? "Sending…" : "Send request"}
           <span className="btn-node" aria-hidden />
         </button>
         <p id="lead-form-note" className="lead-form__note">
-          We use these details only to reply about your walkthrough.{" "}
+          We use these details only to reply about your request.{" "}
           <Link className="prose-link" href="/privacy">
             Privacy
           </Link>

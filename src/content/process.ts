@@ -15,7 +15,8 @@ export type Stage = {
 export const processIntro = "Software starts with understanding. Here is what that means in practice.";
 
 /** "Line under" the four steps on Home. */
-export const processUnderline = "An engineer sits with your team before a line of code is written.";
+export const processUnderline =
+  "An engineer embeds with your team, in person or remotely in your tools and your weekly ops call, before a line of code is written.";
 
 export const stages: Stage[] = [
   {
@@ -23,7 +24,7 @@ export const stages: Stage[] = [
     number: 1,
     name: "Embed",
     line: "Observation, not a requirements meeting.",
-    body: "An Acceleret engineer spends time with your team — in your office, on your WhatsApp groups, watching how an enquiry becomes an invoice. Not a requirements meeting: observation. We see the workarounds nobody writes down.",
+    body: "An Acceleret engineer spends time with your team — in your office, or remotely on your calls and in your Slack, Teams or WhatsApp groups — watching how an enquiry becomes an invoice. Not a requirements meeting: observation. We see the workarounds nobody writes down.",
     whatYouGet: "An engineer who understands your business before proposing anything.",
   },
   {

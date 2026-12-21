@@ -8,6 +8,7 @@
 @import "../../styles/pencil.css";
 @import "../../styles/art.css";
 @import "../../styles/blog.css";
+@import "../../styles/international.css";
 
 @theme inline {
   --color-paper: var(--paper);

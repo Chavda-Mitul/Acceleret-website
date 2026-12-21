@@ -11,10 +11,11 @@
  */
 
 export const seo = {
+  /** For buyers abroad (copy pack, 17 Dec 2026, §6.2), fitted to the 60/160 limits above. */
   home: {
-    title: "Acceleret | Custom software, CRM & ERP development in Surat",
+    title: "Custom CRM, ERP & automation for US, UK & Gulf | Acceleret",
     description:
-      "Custom software for your business: CRM, ERP, portals, apps and workflow automation, built on-site with your team. Surat-based. Book a 30-minute walkthrough.",
+      "Custom CRM, ERP, portals and automation built around how you work. Founder-led, Surat-based, now onboarding clients in North America, the UK and the Gulf.",
   },
   services: {
     title: "CRM, ERP & custom software development services | Acceleret",
@@ -29,23 +30,23 @@ export const seo = {
   products: {
     title: "Travel agency CRM and software products | Acceleret",
     description:
-      "Software products from Acceleret, starting with a CRM for travel agencies: enquiries, quotes, bookings, payments and follow-ups in one place.",
+      "Kliently, our CRM for travel agencies, built inside a working agency: enquiries, quotes, portal prices, bookings and payments in one place.",
   },
   /** Names the kinds of project published in /admin → Case studies; reword it if that mix changes. */
   work: {
     title: "Software case studies: CRM, apps & eCommerce | Acceleret",
     description:
-      "What we built and what changed: case studies in CRM, eCommerce, mobile apps and online platforms for real estate, jewellery, education and mobility businesses.",
+      "What we built and what changed: CRM, member portals, fleet apps, eCommerce and security work for travel, real estate, jewellery, education and legal firms.",
   },
   team: {
     title: "About Acceleret | Custom software company in Surat",
     description:
-      "Acceleret is a custom software studio in Surat, founded by Shivanshu Mishra and Abhishek Mishra. Meet the people who sit with your team and build your system.",
+      "Acceleret is a 25+ person custom software team in Surat, building since 2020, led by founders Shivanshu Mishra and Abhishek Mishra. Meet the people.",
   },
   contact: {
-    title: "Contact Acceleret, Surat | Book a 30-minute walkthrough",
+    title: "Contact Acceleret, Surat | Book a 30-minute call",
     description:
-      "Book a 30-minute operations walkthrough with Acceleret. Call, WhatsApp or email our Surat office and we'll tell you what we'd build and what we wouldn't.",
+      "Book a 30-minute call with an Acceleret founder in your own time zone, or call, WhatsApp or email our Surat office. We reply within one business day.",
   },
   blog: {
     title: "Blog: notes on CRM, ERP and workflow automation | Acceleret",

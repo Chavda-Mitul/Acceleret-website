@@ -38,10 +38,19 @@ test("unknown pages return 404 with a way back", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Go to the home page" })).toBeVisible();
 });
 
-test("primary CTA leads to the contact form", async ({ page }) => {
+test("primary CTA opens the booking page in a new tab", async ({ page }) => {
   await page.goto("/");
-  await page.locator("main").getByRole("link", { name: "Book a walkthrough" }).first().click();
-  await expect(page).toHaveURL(/\/contact$/);
+  const cta = page.locator("main").getByRole("link", { name: /Book a 30-minute call/ }).first();
+  await expect(cta).toHaveAttribute("href", "https://calendar.app.google/MKBYRMV8bK42tfZb7");
+  await expect(cta).toHaveAttribute("target", "_blank");
+  await expect(cta).toHaveAttribute("rel", /noopener/);
+});
+
+test("the contact page offers a booking and keeps the form", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page.getByRole("heading", { name: "Pick a time" })).toBeVisible();
+  await expect(page.locator(".book-panel a")).toHaveAttribute("href", /^https:\/\/calendar\.app\.google\//);
+  await expect(page.getByText("Monday to Saturday, 8:00am to 2:00am India time", { exact: false })).toBeVisible();
   await expect(page.getByLabel("Name")).toBeVisible();
 });
 
@@ -73,7 +82,7 @@ test("links from the bottom of a page land on their section, or at the top", asy
   expect(top).toBeLessThan(160);
 
   await toBottom();
-  await page.getByRole("link", { name: "Book a walkthrough" }).filter({ visible: true }).last().click();
+  await page.locator('.site-footer a[href="/contact"]').click();
   await expect(page).toHaveURL(/\/contact$/);
   expect(await settledAt(() => page.evaluate(() => window.scrollY))).toBe(0);
 });
@@ -105,7 +114,7 @@ test("mobile menu opens, navigates and closes", async ({ page, isMobile }) => {
 test("contact form explains what to fix, then sends", async ({ page }) => {
   await page.goto("/contact");
   const form = page.locator("form.lead-form");
-  await form.getByRole("button", { name: "Book a walkthrough" }).click();
+  await form.getByRole("button", { name: "Send request" }).click();
   await expect(form.getByText("Enter your name.")).toBeVisible();
   await expect(form.getByLabel("Name")).toBeFocused();
 
@@ -114,14 +123,14 @@ test("contact form explains what to fix, then sends", async ({ page }) => {
   await form.getByLabel("Phone").fill("12");
   await form.getByLabel("Email").fill("not-an-email");
   await form.getByLabel("What does your team currently manage").fill("Orders come in on WhatsApp groups.");
-  await form.getByRole("button", { name: "Book a walkthrough" }).click();
+  await form.getByRole("button", { name: "Send request" }).click();
   await expect(page.getByText("Enter a phone number with 8–15 digits", { exact: false })).toBeVisible();
   await expect(page.getByText("Enter an email address like name@company.com.")).toBeVisible();
 
   await form.getByLabel("Phone").fill("+91 98765 43210");
   await form.getByLabel("Email").fill("test@example.com");
   await page.waitForTimeout(2600); // the form ignores submissions faster than a person can type
-  await form.getByRole("button", { name: "Book a walkthrough" }).click();
+  await form.getByRole("button", { name: "Send request" }).click();
   await expect(page.getByRole("heading", { name: /Thanks, Test\. We've got it\./ })).toBeVisible();
 });
 

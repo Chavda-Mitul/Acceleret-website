@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
+import { BookingLink } from "@/components/BookingLink";
 import { site } from "@/content/site";
 import { roundedPath } from "@/lib/geometry";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -82,11 +82,11 @@ export function CtaBand({
         <p className="cta-band__sub">{sub}</p>
         <div className="cta-band__actions">
           <span className="cta-band__arrive" aria-hidden />
-          <Link href={site.primaryCta.href} className="btn btn-inverse">
+          <BookingLink className="btn btn-inverse">
             {site.ctaBand.button}
             <span className="btn-node" aria-hidden />
             <VenomString reach={260} />
-          </Link>
+          </BookingLink>
           <Note arrow="left" tone="sky" size="sm" className="cta-band__note">
             thirty minutes, that&apos;s all
           </Note>
