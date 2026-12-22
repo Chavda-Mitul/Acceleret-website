@@ -1,7 +1,7 @@
 ## Current Status
-**Last Updated**: 2026-12-21
-**Last Agent Session**: Contact-form email through Amazon SES is live: code in b53fbcd (PR #25), credentials loaded by release ca59a51 (PR #26), and a labelled live enquiry reached the Gmail inbox support@ forwards to, with Reply-To set to the enquirer (ISSUE-001 resolved). GitHub deploys automatically again (ISSUE-011 cleared the same day). Earlier the same day: PRs #20 (f2637c8), #21 (4f7fd26) and #22 (cbcb5fa) were deployed from the owner's PC while GitHub's job could not reach VPS1; #23 (5aadeb1) onward deployed from GitHub. Production runs ca59a51 with the SES credentials loaded; container running with no error lines.
-**Test Suite Status**: Main 3d6f3ee passed Production checks on a re-run after the pencil test failed once on GitHub (ISSUE-012); branch `fix-pencil-test-flake` fixes that test (10/10 locally, site.spec.ts 57 passed). Last full local suite: 135 passed, 39 skipped, 0 failed.
+**Last Updated**: 2026-12-22
+**Last Agent Session**: 2026-12-22: branch `international-search-signals` makes the structured data's `areaServed` name the trust block's markets and fixes the stale /contact share card (not merged yet). Before that, 2026-12-21: contact-form email through Amazon SES is live: code in b53fbcd (PR #25), credentials loaded by release ca59a51 (PR #26), and a labelled live enquiry reached the Gmail inbox support@ forwards to, with Reply-To set to the enquirer (ISSUE-001 resolved). GitHub deploys automatically again (ISSUE-011 cleared the same day). Earlier the same day: PRs #20 (f2637c8), #21 (4f7fd26) and #22 (cbcb5fa) were deployed from the owner's PC while GitHub's job could not reach VPS1; #23 (5aadeb1) onward deployed from GitHub. Production runs ca59a51 with the SES credentials loaded; container running with no error lines.
+**Test Suite Status**: Main 3d6f3ee passed Production checks on a re-run after the pencil test failed once on GitHub (ISSUE-012); branch `fix-pencil-test-flake` fixes that test (10/10 locally, site.spec.ts 57 passed). Last full local suite: 139 passed, 39 skipped, 0 failed (2026-12-22, `international-search-signals`, CI-like `acceleret_ci` database).
 
 ## In Progress
 - [x] Hosting, HTTPS, backups and CI/CD (2026-10-14; see changelog).
@@ -11,6 +11,7 @@
 - [x] Trust block "Hundreds / projects delivered" (PR #23, 5aadeb1); deployed and verified 2026-12-21.
 - [x] Contact-form email to support@ through SES (ISSUE-001): live and verified 2026-12-21 (PRs #25 and #26).
 - [x] Automatic deploys from GitHub work again (ISSUE-011, resolved 2026-12-21).
+- [ ] Structured data names the trust block's markets; /contact share card follows the page (branch `international-search-signals`, awaiting review and merge).
 - [ ] Update the production Node image to 22.24.0 or newer on VPS1 (ISSUE-010; operator work), then move Payload to 3.92.1+ for undici 7.30.1 (rest of ISSUE-009).
 
 ## Blocked On

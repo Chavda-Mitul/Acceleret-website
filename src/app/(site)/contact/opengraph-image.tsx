@@ -1,9 +1,11 @@
 import { ogImage, ogSize, ogContentType } from "@/lib/og";
+import { site } from "@/content/site";
 
-export const alt = "Tell us what runs on WhatsApp and Excel today.";
+// The page's own heading and CTA, so the share card can't fall behind them.
+export const alt = site.ctaBand.heading;
 export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return ogImage("Tell us what runs on WhatsApp and Excel today.", "Book a 30-minute operations walkthrough");
+  return ogImage(site.ctaBand.heading, site.primaryCtaLong);
 }

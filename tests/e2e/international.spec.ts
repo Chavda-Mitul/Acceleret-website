@@ -20,6 +20,26 @@ test("the home page title and trust block speak to buyers abroad", async ({ page
   await expect(trust).not.toContainText("systems shipped");
 });
 
+test("search engines are told the same markets the trust block names", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".trust")).toContainText("teams in India, North America, the UK, Europe and the Gulf that");
+  const jsonLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+  const org = jsonLd.find((d) => d["@type"] === "Organization");
+  const markets = ["India", "North America", "UK", "Europe", "Gulf"];
+  expect(org?.areaServed).toEqual(markets);
+  expect(org?.contactPoint?.areaServed).toEqual(markets);
+});
+
+test("the contact page's share card shows the page's own heading and CTA", async ({ page, request }) => {
+  await page.goto("/contact");
+  const heading = "Tell us what runs on WhatsApp, email and Excel today.";
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute("content", heading);
+  const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+  const res = await request.get(new URL(image ?? "", page.url()).pathname);
+  expect(res.headers()["content-type"]).toBe("image/png");
+});
+
 test("every booking button opens Google Calendar in a new tab", async ({ page, isMobile }) => {
   await page.goto("/");
   const links = page.locator(`a[href="${BOOKING}"]`);

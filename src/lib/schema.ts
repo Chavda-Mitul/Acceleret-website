@@ -1,6 +1,7 @@
 import { seo } from "@/content/seo";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
+import { markets } from "@/content/international";
 import { people } from "@/content/team";
 
 /*
@@ -13,6 +14,9 @@ import { people } from "@/content/team";
  * Only state what a page shows: Google ignores, and can penalise, markup for
  * things a visitor can't see.
  */
+
+/** The markets the trust block names on Home, without "the" ("UK", "Gulf"). */
+const areaServed = () => markets.map((m) => m.replace(/^the /, ""));
 
 const ORG_ID = `${site.url}/#organization`;
 const WEBSITE_ID = `${site.url}/#website`;
@@ -52,7 +56,7 @@ export function organizationJsonLd() {
     ...(contact.phone ? { telephone: contact.phone } : {}),
     slogan: site.tagline,
     address: postalAddress(),
-    areaServed: "IN",
+    areaServed: areaServed(),
     knowsAbout: services.map((s) => s.title),
     founder: founders().map((p) => ({ "@type": "Person", name: p.name, ...(p.linkedin ? { sameAs: p.linkedin } : {}) })),
     contactPoint: {
@@ -60,7 +64,7 @@ export function organizationJsonLd() {
       contactType: "sales",
       email: contact.email,
       ...(contact.phone ? { telephone: contact.phone } : {}),
-      areaServed: "IN",
+      areaServed: areaServed(),
     },
     ...(sameAs().length ? { sameAs: sameAs() } : {}),
   };
@@ -80,7 +84,7 @@ export function localBusinessJsonLd() {
     email: contact.email,
     ...(contact.phone ? { telephone: contact.phone } : {}),
     address: postalAddress(),
-    areaServed: "IN",
+    areaServed: areaServed(),
     parentOrganization: organizationRef,
     ...(sameAs().length ? { sameAs: sameAs() } : {}),
   };
@@ -130,7 +134,7 @@ export function servicesJsonLd() {
         description: s.body,
         url: `${site.url}/services#${s.id}`,
         provider: organizationRef,
-        areaServed: "IN",
+        areaServed: areaServed(),
       },
     })),
   };
