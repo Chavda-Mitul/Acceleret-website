@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22 — Structured data names the trust block's markets; the contact share card follows the page
+**What**: The structured data's `areaServed` (Organization, its contact point, the Surat office and each service) now lists India, North America, UK, Europe and Gulf instead of "IN". It reads `markets` in src/content/international.ts, which also writes the trust block's sentence, so the two can't drift. The /contact share image now takes its heading and subtitle from site.ts.
+**Why**: After PR #20 the home page says "operations teams in India, North America, the UK, Europe and the Gulf", but the markup still told search engines the company served India alone. The /contact share card still read "Tell us what runs on WhatsApp and Excel today." / "Book a 30-minute operations walkthrough" after the page changed to "WhatsApp, email and Excel" and "Book a 30-minute call".
+**Impact**: Markup and share image only; the visible trust sentence is unchanged, character for character. `inLanguage` stays en-IN: India is still one of the markets.
+**Files Changed**: src/content/international.ts, src/lib/schema.ts, src/app/(site)/contact/opengraph-image.tsx, tests/e2e/international.spec.ts, knowledge-base/changelog.md, content.md, active-context.md
+**Tests**: Two new tests in international.spec.ts: the trust sentence and the Organization's `areaServed` name the same markets, and the /contact share card's alt text is the page's heading and its image serves. Typecheck and lint pass. Run as CI does (fresh `acceleret_ci` database in a throwaway postgres:17-alpine container, CI's credentials, `npm run migrate`, `seed:blog`, `seed-ci.ts`, `npm run build`): the full suite passed 139 tests with 39 intentional skips, run as two halves with their own ports and output folders.
+**Commit**: this PR
+
 ## 2026-12-21 — Fix the flaky pencil test
 **What**: The pencil test in tests/e2e/site.spec.ts now presses the mouse again until the page responds, instead of pressing once right after loading.
 **Why**: It failed on GitHub for main 3d6f3ee (ISSUE-012), which skipped that commit's deploy until the job was re-run.

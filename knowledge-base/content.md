@@ -9,7 +9,7 @@ Holds every word and public fact on acceleret.com. Fixed page copy lives in Type
 | src/content/site.ts | Navigation, contact details, primary CTA (Google Calendar booking link), `callHours`, `replyPromise`, CTA band copy |
 | src/content/seo.ts | Page titles and meta descriptions |
 | src/content/home.ts | Hero and problem copy |
-| src/content/international.ts | Trust block facts, time-zone section and rows, buyers' FAQ (`homeFaqIds` picks the four shown on Home) |
+| src/content/international.ts | Trust block facts, time-zone section and rows, buyers' FAQ (`homeFaqIds` picks the four shown on Home); `markets` writes the trust block's market sentence and the structured data's `areaServed` |
 | src/content/services.ts, process.ts | The six services; embed → map → build → run |
 | src/content/products.ts | Product cards (Kliently, linking to kliently.in) |
 | src/content/team.ts | Founders: role line, photo under public/team, LinkedIn; `mergerLine` is the /team lead |

@@ -6,9 +6,19 @@
  */
 import { site } from "./site";
 
+/**
+ * Where we take clients, as the trust block says it. The structured data's
+ * `areaServed` (src/lib/schema.ts) reads the same list, so search engines are
+ * told what visitors read. Change it here and both follow.
+ */
+export const markets = ["India", "North America", "the UK", "Europe", "the Gulf"];
+
+/** "India, North America, the UK, Europe and the Gulf". */
+const marketList = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(markets);
+
 export const trust = {
   heading: "Built in Surat. Now onboarding international clients.",
-  body: "Custom CRM, ERP and automation for operations teams in India, North America, the UK, Europe and the Gulf that have outgrown spreadsheets, chat threads and off-the-shelf software. Founder-led delivery, working software every week, and the code and data are yours.",
+  body: `Custom CRM, ERP and automation for operations teams in ${marketList} that have outgrown spreadsheets, chat threads and off-the-shelf software. Founder-led delivery, working software every week, and the code and data are yours.`,
   facts: [
     { value: "Hundreds", label: "projects delivered" },
     { value: "Since 2020", label: "building software" },
