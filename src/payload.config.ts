@@ -11,12 +11,13 @@ import { Media } from "./collections/Media";
 import { Categories } from "./collections/Categories";
 import { Posts } from "./collections/Posts";
 import { CaseStudies } from "./collections/CaseStudies";
+import { PageSeo } from "./collections/PageSeo";
 import { blogEditor } from "./collections/editor";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
- * The CMS for the blog and case studies, served at /admin.
+ * The CMS for the blog, case studies and the main pages' search titles, served at /admin.
  *
  * Postgres holds the content (DATABASE_URI). Uploaded images are stored in the
  * `media/` folder on the server, so that folder must persist across deploys.
@@ -30,7 +31,7 @@ export default buildConfig({
     meta: { titleSuffix: " | Acceleret CMS", robots: "noindex, nofollow" },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Posts, Categories, CaseStudies, Media, Users],
+  collections: [Posts, Categories, CaseStudies, Media, PageSeo, Users],
   editor: blogEditor,
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URI || "" },

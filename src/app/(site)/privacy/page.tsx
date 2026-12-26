@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import { baseOpenGraph, seo } from "@/content/seo";
+import { pageMetadata } from "@/lib/page-seo";
 import { site } from "@/content/site";
 import { PageHero } from "@/components/PageHero";
 import { Spine } from "@/components/motion/Spine";
@@ -7,12 +6,7 @@ import { SplitHeading } from "@/components/motion/SplitHeading";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: seo.privacy.title,
-  description: seo.privacy.description,
-  alternates: { canonical: "/privacy" },
-  openGraph: { ...baseOpenGraph, title: seo.privacy.title, description: seo.privacy.description, url: "/privacy" },
-};
+export const generateMetadata = () => pageMetadata("privacy", "/privacy");
 
 /*
  * Brief §4 Privacy: short, plain language — what the form collects, that it

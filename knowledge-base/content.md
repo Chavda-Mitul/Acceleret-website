@@ -7,7 +7,7 @@ Holds every word and public fact on acceleret.com. Fixed page copy lives in Type
 | File | What it holds |
 |---|---|
 | src/content/site.ts | Navigation, contact details, primary CTA (Google Calendar booking link), `callHours`, `replyPromise`, CTA band copy |
-| src/content/seo.ts | Page titles and meta descriptions |
+| src/content/seo.ts | Built-in page titles and meta descriptions. One entered at /admin → Page titles (`page-seo`, src/lib/page-seo.ts) is shown instead |
 | src/content/home.ts | Hero and problem copy |
 | src/content/international.ts | Trust block facts, time-zone section and rows, buyers' FAQ (`homeFaqIds` picks the four shown on Home); `markets` writes the trust block's market sentence and the structured data's `areaServed` |
 | src/content/services.ts, process.ts | The six services; embed → map → build → run |
@@ -33,7 +33,8 @@ Components: src/components/international/{TrustBlock,TimeZones,Faq}.tsx and src/
 - The time-zone rows are hand-derived from 08:00–02:00 IST (UTC+5:30, no daylight saving).
 - The office is 908 International Wealth Center (confirmed 2026-12-21; known-issues.md ISSUE-006).
 - The phone stays +91 84900 27163 everywhere (decided 2026-12-21). The office postcode is 395007; the site does not show a postcode today and needs no change for it (both relayed from the founder by the HQ session, 2026-12-21).
-- Titles must be 20–60 characters and descriptions 120–160 (tests/e2e/seo.spec.ts). The home title fits the copy pack's international title into that limit.
+- Titles must be 20–60 characters and descriptions 120–160 (tests/e2e/seo.spec.ts). The tests check the built-in texts; for ones entered at /admin the CMS only enforces the upper limits.
+- A new fixed page needs a `page-seo` row (added by a migration) as well as an entry in seo.ts, or its title can't be edited at /admin. The home title fits the copy pack's international title into that limit.
 - Case-study tags drive the links between a case study and its service (`caseTags` in services.ts): use CRM, ERP, Automation, AI, Portal, Mobile app, Web app, Website, Platform, eCommerce or Integration where they apply.
 
 ## How it is tested

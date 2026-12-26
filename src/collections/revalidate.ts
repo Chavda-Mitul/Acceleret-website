@@ -5,6 +5,8 @@ import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from "paylo
 export const BLOG_TAG = "blog";
 /** Cache tag on every case study query (src/lib/work.ts). */
 export const WORK_TAG = "work";
+/** Cache tag on the main pages' search titles (src/lib/page-seo.ts). */
+export const PAGES_TAG = "pages";
 
 /**
  * Marks the cached data behind the given tags stale. `expire: 0` makes the

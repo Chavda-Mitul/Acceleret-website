@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import { baseOpenGraph, seo } from "@/content/seo";
+import { pageMetadata } from "@/lib/page-seo";
 import { site, addressText, phoneHref, whatsappHref } from "@/content/site";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -18,12 +17,7 @@ import { SketchFrame } from "@/components/motion/SketchFrame";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { BookingLink } from "@/components/BookingLink";
 
-export const metadata: Metadata = {
-  title: seo.contact.title,
-  description: seo.contact.description,
-  alternates: { canonical: "/contact" },
-  openGraph: { ...baseOpenGraph, title: seo.contact.title, description: seo.contact.description, url: "/contact" },
-};
+export const generateMetadata = () => pageMetadata("contact", "/contact");
 
 export default function ContactPage() {
   const { contact, showPending } = site;
