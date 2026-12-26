@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import { baseOpenGraph, seo } from "@/content/seo";
+import { pageMetadata } from "@/lib/page-seo";
 import { site } from "@/content/site";
 import { mergerLine } from "@/content/team";
 import { PageHero } from "@/components/PageHero";
@@ -8,12 +7,7 @@ import { Team } from "@/components/team/Team";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, teamJsonLd } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: seo.team.title,
-  description: seo.team.description,
-  alternates: { canonical: "/team" },
-  openGraph: { ...baseOpenGraph, title: seo.team.title, description: seo.team.description, url: "/team" },
-};
+export const generateMetadata = () => pageMetadata("team", "/team");
 
 export default function TeamPage() {
   const lead = mergerLine ? (

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-26 — Main page titles and descriptions can be edited at /admin
+**What**: A new "Page titles" collection (`page-seo`, group Settings) holds an optional search title and description for each of the nine fixed pages. The pages read it through src/lib/page-seo.ts; an empty field shows the built-in text from src/content/seo.ts. Also: a nested list in an article no longer shows a stray bullet or number beside it.
+**Why**: Blog posts and case studies already had an SEO tab, but changing a main page's title needed a code change and a deploy.
+**Impact**: Nothing changes on the site by itself: migration 20261226_055505_page_titles adds nine empty rows. Rows can be edited but not added or removed in the CMS. The structured data, the RSS feed and the share images keep using the built-in text.
+**Files Changed**: src/collections/PageSeo.ts, src/collections/revalidate.ts, src/lib/page-seo.ts, src/payload.config.ts, src/payload-types.ts, src/migrations, the nine page.tsx files under src/app/(site), src/components/blog/RichText.tsx, src/content/seo.ts, src/scripts/seed-ci.ts, tests/e2e/seo.spec.ts, docs/blog-editing.md, knowledge-base/changelog.md, content.md, testing.md
+**Tests**: Two new tests in seo.spec.ts: an edited title replaces the built-in one while an empty description keeps it (seed-ci.ts edits /privacy), and the collection can't be read or changed without signing in. Typecheck and lint pass. Run as CI does (fresh `acceleret_ci` database, migrate, both seeds, build): 141 passed, 41 intentional skips. The migration was also applied to a copy of a database that already had content.
+**Commit**: this PR
+
 ## 2026-12-22 — Structured data names the trust block's markets; the contact share card follows the page
 **What**: The structured data's `areaServed` (Organization, its contact point, the Surat office and each service) now lists India, North America, UK, Europe and Gulf instead of "IN". It reads `markets` in src/content/international.ts, which also writes the trust block's sentence, so the two can't drift. The /contact share image now takes its heading and subtitle from site.ts.
 **Why**: After PR #20 the home page says "operations teams in India, North America, the UK, Europe and the Gulf", but the markup still told search engines the company served India alone. The /contact share card still read "Tell us what runs on WhatsApp and Excel today." / "Book a 30-minute operations walkthrough" after the page changed to "WhatsApp, email and Excel" and "Book a 30-minute call".

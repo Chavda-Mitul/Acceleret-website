@@ -63,6 +63,13 @@ always fill the column.
 - **Hide from search engines**: for articles that shouldn't appear on Google. They stay on the blog,
   but are left out of the sitemap and the RSS feed.
 
+## Titles for the main pages
+
+**Settings › Page titles** has one row for Home, Services, Products and the other fixed pages. Fill in
+a title (up to 60 characters, ending with "| Acceleret") or a description (120 to 160 characters) and
+save: it is on the site the next time someone opens the page. Leave a field empty to go back to the
+built-in text.
+
 ## Good habits for search
 
 - One topic per article, answering a question people actually type into Google.

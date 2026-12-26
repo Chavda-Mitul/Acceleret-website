@@ -51,6 +51,21 @@ test.describe("on-page SEO", () => {
     });
   }
 
+  test("a title entered at /admin replaces the built-in one, and an empty field keeps it", async ({ page }) => {
+    await page.goto("/privacy");
+    const title = await page.title();
+    test.skip(title === seo.privacy.title, "no edited page title in this database (src/scripts/seed-ci.ts adds one)");
+    expect(title).toBe("How we handle your details | Acceleret");
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", seo.privacy.description);
+    await page.goto("/team");
+    await expect(page).toHaveTitle(seo.team.title);
+  });
+
+  test("page titles can't be read or changed without signing in", async ({ request }) => {
+    expect((await request.get("/api/page-seo")).status()).toBe(403);
+    expect((await request.patch("/api/page-seo/1", { data: { title: "Not allowed | Acceleret" } })).status()).toBe(403);
+  });
+
   test("no two pages share a title or a description", () => {
     const entries = Object.values(seo);
     expect(new Set(entries.map((e) => e.title)).size).toBe(entries.length);

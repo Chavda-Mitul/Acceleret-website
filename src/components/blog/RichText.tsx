@@ -99,7 +99,13 @@ export function RichText({ data }: { data: Post["content"] }) {
           </li>
         );
       }
-      return <li value={node.value}>{children}</li>;
+      // A nested list sits in an item of its own, which shouldn't get a bullet or number.
+      const nested = node.children.some((c) => c.type === "list");
+      return (
+        <li value={node.value} style={nested ? { listStyleType: "none" } : undefined}>
+          {children}
+        </li>
+      );
     },
 
     table: ({ node, nodesToJSX }) => (

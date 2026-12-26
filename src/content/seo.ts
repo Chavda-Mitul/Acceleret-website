@@ -1,6 +1,9 @@
 /**
  * Page titles and meta descriptions: the blue link and the grey text on Google.
  *
+ * These are the built-in texts. One entered at /admin → Page titles is shown
+ * instead (src/lib/page-seo.ts).
+ *
  * Each title leads with what the page is about, in the words people search with
  * ("custom software development", "CRM", "Surat"), and ends with the brand. Keep
  * titles under about 60 characters and descriptions between 120 and 160, or Google

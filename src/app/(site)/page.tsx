@@ -1,6 +1,5 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { baseOpenGraph, seo } from "@/content/seo";
+import { pageMetadata } from "@/lib/page-seo";
 import { Hero } from "@/components/home/Hero";
 import { ProblemScene } from "@/components/home/ProblemScene";
 import { TaglineBand } from "@/components/home/TaglineBand";
@@ -19,12 +18,7 @@ import { Faq } from "@/components/international/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: seo.home.title,
-  description: seo.home.description,
-  alternates: { canonical: "/" },
-  openGraph: { ...baseOpenGraph, title: seo.home.title, description: seo.home.description, url: "/" },
-};
+export const generateMetadata = () => pageMetadata("home", "/");
 
 // Server-rendered once; the client sections only move between / reveal them.
 const serviceDiagrams = Object.fromEntries(services.map((s) => [s.id, <ServiceDiagram key={s.id} id={s.id} />])) as Record<

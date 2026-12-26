@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import { baseOpenGraph, seo } from "@/content/seo";
+import { pageMetadata } from "@/lib/page-seo";
 import { processIntro, stages, whyThisWay } from "@/content/process";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
@@ -15,12 +14,7 @@ import { breadcrumbJsonLd } from "@/lib/schema";
 import { TimeZones } from "@/components/international/TimeZones";
 import { Faq } from "@/components/international/Faq";
 
-export const metadata: Metadata = {
-  title: seo.howWeWork.title,
-  description: seo.howWeWork.description,
-  alternates: { canonical: "/how-we-work" },
-  openGraph: { ...baseOpenGraph, title: seo.howWeWork.title, description: seo.howWeWork.description, url: "/how-we-work" },
-};
+export const generateMetadata = () => pageMetadata("howWeWork", "/how-we-work");
 
 // Short asides per stage, each a phrase from the brief's stage copy.
 const stageNotes: Record<string, string> = {

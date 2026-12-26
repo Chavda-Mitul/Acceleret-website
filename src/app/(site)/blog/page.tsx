@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { baseOpenGraph, seo } from "@/content/seo";
+import { pageMetadata } from "@/lib/page-seo";
 import { blog } from "@/content/blog";
 import { getActiveCategories, getPosts } from "@/lib/blog";
 import { PageHero } from "@/components/PageHero";
@@ -9,12 +9,10 @@ import { CategoryNav, PostGrid } from "@/components/blog/BlogIndex";
 import { JsonLd } from "@/components/JsonLd";
 import { blogJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: seo.blog.title,
-  description: seo.blog.description,
-  alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
-  openGraph: { ...baseOpenGraph, title: seo.blog.title, description: seo.blog.description, url: "/blog" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const metadata = await pageMetadata("blog", "/blog");
+  return { ...metadata, alternates: { ...metadata.alternates, types: { "application/rss+xml": "/blog/rss.xml" } } };
+}
 
 /* Posts come from the CMS through cached queries, so this page is static
    and is refreshed whenever an article is published or changed. */

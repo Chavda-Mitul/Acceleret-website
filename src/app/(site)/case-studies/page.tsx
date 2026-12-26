@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import { baseOpenGraph, seo } from "@/content/seo";
+import { pageMetadata } from "@/lib/page-seo";
 import { workIntro } from "@/content/work";
 import { getCaseStudies } from "@/lib/work";
 import { PageHero } from "@/components/PageHero";
@@ -9,12 +8,7 @@ import { Spine } from "@/components/motion/Spine";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, caseStudyListJsonLd } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: seo.work.title,
-  description: seo.work.description,
-  alternates: { canonical: "/case-studies" },
-  openGraph: { ...baseOpenGraph, title: seo.work.title, description: seo.work.description, url: "/case-studies" },
-};
+export const generateMetadata = () => pageMetadata("work", "/case-studies");
 
 export default async function WorkPage() {
   const caseStudies = await getCaseStudies();

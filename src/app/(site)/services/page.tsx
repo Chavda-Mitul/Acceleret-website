@@ -1,6 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { baseOpenGraph, seo } from "@/content/seo";
+import { pageMetadata } from "@/lib/page-seo";
 import { services, servicesIntro } from "@/content/services";
 import { caseStudyFor, getCaseStudies } from "@/lib/work";
 import { breadcrumbJsonLd, servicesJsonLd } from "@/lib/schema";
@@ -15,12 +14,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { SketchSolid } from "@/components/motion/SketchSolid";
 
-export const metadata: Metadata = {
-  title: seo.services.title,
-  description: seo.services.description,
-  alternates: { canonical: "/services" },
-  openGraph: { ...baseOpenGraph, title: seo.services.title, description: seo.services.description, url: "/services" },
-};
+export const generateMetadata = () => pageMetadata("services", "/services");
 
 // The brief's intro: its first sentence is the headline, the second the lead.
 const [introHead, introRest] = (() => {

@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { baseOpenGraph, seo } from "@/content/seo";
+import { pageMetadata } from "@/lib/page-seo";
 import { products, productsIntro, productButtonLabel } from "@/content/products";
 import { site } from "@/content/site";
 import { PageHero } from "@/components/PageHero";
@@ -15,12 +14,7 @@ import { Note } from "@/components/Note";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: seo.products.title,
-  description: seo.products.description,
-  alternates: { canonical: "/products" },
-  openGraph: { ...baseOpenGraph, title: seo.products.title, description: seo.products.description, url: "/products" },
-};
+export const generateMetadata = () => pageMetadata("products", "/products");
 
 export default function ProductsPage() {
   return (

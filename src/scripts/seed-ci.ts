@@ -1,4 +1,4 @@
-/** Deterministic test-only case study; never imported into production. */
+/** Deterministic test-only case study and page title; never imported into production. */
 import { getPayload } from "payload";
 import config from "../payload.config";
 
@@ -34,4 +34,11 @@ if (!existing.docs.length) {
     },
   });
 }
+// One edited page title, with its description left empty, for tests/e2e/seo.spec.ts.
+await payload.update({
+  collection: "page-seo",
+  where: { page: { equals: "/privacy" } },
+  context: { disableRevalidate: true },
+  data: { title: "How we handle your details | Acceleret" },
+});
 process.exit(0);
