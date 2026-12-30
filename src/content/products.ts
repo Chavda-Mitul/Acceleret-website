@@ -36,7 +36,8 @@ export type Product = {
   pending?: boolean;
 };
 
-export const productsIntro = "Alongside custom work, we build products of our own.";
+/** The page heading, also on its share image. */
+export const productsIntro = "Alongside custom work, we build products.";
 
 export const products: Product[] = [
   {

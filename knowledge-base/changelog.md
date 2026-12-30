@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 — /products heading reads "Alongside custom work, we build products."
+**What**: Dropped "of our own" from the heading. The share image now takes its text from the same constant, `productsIntro`.
+**Why**: Products that aren't Acceleret's own may join the page later, in tabs. The share image had its own copy of the line, which could fall behind.
+**Impact**: Heading and share image only. No tabs yet, because Kliently is the only product.
+**Files Changed**: src/content/products.ts, src/app/(site)/products/opengraph-image.tsx, knowledge-base/changelog.md, content.md, active-context.md
+**Tests**: Typecheck, lint and production build pass, and so do international.spec.ts, seo.spec.ts and the /products and navigation checks in site.spec.ts. No new test: the heading and the image now share one constant.
+**Commit**: this PR
+
 ## 2026-12-30 — /products explains what Kliently does
 **What**: Under Kliently's card, /products now shows four features with real screens (WhatsApp inbox, portal prices, quotations, bookings and money), an "Also in Kliently" list of six, a "Good to know" list (who it's for, where it runs, where the data lives, how to try it), and links to kliently.in/demo and /pricing.
 **Why**: The page held one card with one sentence, so a visitor had to leave the site to learn what the product does.
