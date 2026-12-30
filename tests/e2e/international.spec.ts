@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { products } from "../../src/content/products";
 
 /*
  * The international-buyer changes of 21 Dec 2026: the trust block, booking links,
@@ -95,8 +96,25 @@ test("the founders appear with their photos, roles and LinkedIn profiles", async
 
 test("products names Kliently and links to its site", async ({ page }) => {
   await page.goto("/products");
-  await expect(page.getByRole("heading", { name: "Kliently" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kliently", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /Visit kliently\.in/ })).toHaveAttribute("href", "https://kliently.in");
+});
+
+test("products explains what Kliently does, with screens that load", async ({ page }) => {
+  await page.goto("/products");
+  for (const feature of products[0].features) {
+    await expect(page.getByRole("heading", { level: 3, name: feature.title })).toBeVisible();
+    const screen = page.getByRole("img", { name: feature.image.alt });
+    await screen.scrollIntoViewIfNeeded();
+    await expect.poll(() => screen.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.getByRole("link", { name: /Book a Kliently demo/ })).toHaveAttribute("href", "https://kliently.in/demo");
+  await expect(page.getByRole("link", { name: /See Kliently pricing/ })).toHaveAttribute("href", "https://kliently.in/pricing");
+
+  // Off the site by decision (knowledge-base/content.md): the partner agency's name, and prices.
+  const text = await page.locator("main").innerText();
+  expect(text).not.toMatch(/Sai World/i);
+  expect(text).not.toContain("₹");
 });
 
 test("the new case studies are published and no quote credits Innodify", async ({ request, page }) => {

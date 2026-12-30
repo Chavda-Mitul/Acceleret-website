@@ -510,6 +510,108 @@
   }
 }
 
+/* the details under each product's card: features with screens, the rest, plain facts */
+.product-more {
+  display: grid;
+  gap: clamp(4rem, 3rem + 5vw, 7.5rem);
+  margin-top: clamp(4rem, 3rem + 5vw, 7.5rem);
+}
+.product-more__features {
+  display: grid;
+  gap: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+}
+.product-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 1.75rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.product-feature__body {
+  margin-top: 1rem;
+  max-width: 34rem;
+  color: var(--ink-2);
+}
+.product-feature__shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  border: 1px solid var(--rule);
+}
+@media (min-width: 900px) {
+  /* every second screen sits on the left; the text still comes first in the page */
+  .product-feature:nth-child(even) {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .product-feature:nth-child(even) > .product-feature__text {
+    order: 2;
+  }
+}
+.product-also {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+/* fixed counts, so six cards fill their rows at every width */
+@media (min-width: 640px) {
+  .product-also {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .product-also {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.product-also li {
+  padding: 1.35rem 1.4rem 1.45rem;
+  border-radius: 18px;
+  border: 1px solid var(--mist-2);
+  background: var(--mist);
+}
+.product-also p {
+  margin-top: 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.product-facts {
+  margin: 1.5rem 0 0;
+  max-width: 60rem;
+}
+.product-facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+.product-facts dt {
+  color: var(--ink-3);
+}
+.product-facts dd {
+  margin: 0;
+}
+.product-more__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 1.75rem;
+}
+@media (max-width: 899px) {
+  .product-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 599px) {
+  .product-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ------------------------------------------------------------------ work list + case study */
 
 .work-list {

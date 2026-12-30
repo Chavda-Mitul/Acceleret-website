@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 — /products explains what Kliently does
+**What**: Under Kliently's card, /products now shows four features with real screens (WhatsApp inbox, portal prices, quotations, bookings and money), an "Also in Kliently" list of six, a "Good to know" list (who it's for, where it runs, where the data lives, how to try it), and links to kliently.in/demo and /pricing.
+**Why**: The page held one card with one sentence, so a visitor had to leave the site to learn what the product does.
+**Impact**: Copy, styles and four checked-in screenshots; no database or dependency change. The page's title and description are unchanged. A second product added to src/content/products.ts gets the same layout.
+**Files Changed**: src/content/products.ts, src/components/products/ProductDetails.tsx, src/app/(site)/products/page.tsx, src/styles/pages.css, next.config.ts (images.localPatterns adds /products/**), public/products/kliently/*.webp, tests/e2e/international.spec.ts, knowledge-base/changelog.md, content.md, active-context.md
+**Tests**: One new test in international.spec.ts: each feature's heading and screenshot load, the demo and pricing links are right, and neither a rupee price nor the partner agency's name appears in the page's text. The existing Kliently test now matches the heading exactly, because "Also in Kliently" also contains the name. Run as CI does (fresh `acceleret_ci` database in a throwaway postgres:17-alpine container): typecheck, lint, ten deployment tests, migrations, seeds and build pass. The full suite, on top of PR #30 and run as two parallel parts, passed 143 tests with 41 intentional skips.
+**Commit**: this PR
+
 ## 2026-12-26 — Main page titles and descriptions can be edited at /admin
 **What**: A new "Page titles" collection (`page-seo`, group Settings) holds an optional search title and description for each of the nine fixed pages. The pages read it through src/lib/page-seo.ts; an empty field shows the built-in text from src/content/seo.ts. Also: a nested list in an article no longer shows a stray bullet or number beside it.
 **Why**: Blog posts and case studies already had an SEO tab, but changing a main page's title needed a code change and a deploy.

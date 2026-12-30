@@ -36,9 +36,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   // Blog images are served by Payload from /api/media/file (src/collections/Media.ts);
-  // founder photos are checked in under public/team.
+  // founder photos are checked in under public/team, product screenshots under public/products.
   images: {
-    localPatterns: [{ pathname: "/api/media/file/**" }, { pathname: "/team/**" }],
+    localPatterns: [{ pathname: "/api/media/file/**" }, { pathname: "/team/**" }, { pathname: "/products/**" }],
   },
   turbopack: {
     rules: {
