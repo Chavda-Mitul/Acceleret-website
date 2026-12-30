@@ -1,9 +1,11 @@
 import { ogImage, ogSize, ogContentType } from "@/lib/og";
+import { productsIntro } from "@/content/products";
 
-export const alt = "Alongside custom work, we build products of our own.";
+// The page's own heading, so the share card can't fall behind it.
+export const alt = productsIntro;
 export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return ogImage("Alongside custom work, we build products of our own.", "Products · acceleret.com");
+  return ogImage(productsIntro, "Products · acceleret.com");
 }
