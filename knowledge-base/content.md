@@ -11,7 +11,7 @@ Holds every word and public fact on acceleret.com. Fixed page copy lives in Type
 | src/content/home.ts | Hero and problem copy |
 | src/content/international.ts | Trust block facts, time-zone section and rows, buyers' FAQ (`homeFaqIds` picks the four shown on Home); `markets` writes the trust block's market sentence and the structured data's `areaServed` |
 | src/content/services.ts, process.ts | The six services; embed → map → build → run |
-| src/content/products.ts | Product cards (Kliently, linking to kliently.in) |
+| src/content/products.ts | Everything on /products: Kliently's card, its features with screenshots (public/products/kliently), the "Also in" list, plain facts, and the demo and pricing links to kliently.in |
 | src/content/team.ts | Founders: role line, photo under public/team, LinkedIn; `mergerLine` is the /team lead |
 | src/migrations/20261221_120000_international_case_studies.ts | Four case studies with their covers (src/migrations/covers/*.jpg) and the Innodify-quote removal |
 | src/scripts/seed-work.ts | The original seven case studies, imported once on the first deploy |
@@ -21,6 +21,7 @@ Components: src/components/international/{TrustBlock,TimeZones,Faq}.tsx and src/
 ## Conventions and rules
 - Publish only facts the founders have confirmed. Confirmed on 2026-12-21: hundreds of projects delivered since 2020 (every website, app, automation and bot under Techgeekz, Innodify and Acceleret; shown as "Hundreds / projects delivered"); 25+ people in Surat; building software since 2020 (Techgeekz → Innodify → Acceleret); NDA signed before discovery, theirs or ours; client owns code and data on final payment and can see code during the build; role-based access and audit trails, a GDPR DPA for UK/EU clients, no SOC 2/ISO certification claimed; reply within one business day; message any time (no live 24/7 promise); comms in Slack, Teams, WhatsApp groups, Meet/Zoom; Kliently is in daily use; Masti Tours and The Travel Nexus may be named.
 - Declined or unconfirmed, so not on the site: any count of systems shipped (the founder withdrew "20+ systems shipped" on 2026-12-21 because a small exact count undersells five years of work; don't reintroduce a number), a paid Workflow Map, prices, currencies, support-plan terms, a new-business email (support@ stays), doorway city pages.
+- Kliently's details on /products come from its own site, kliently.in (read 2026-12-30). Recheck them there before editing. Its prices are not repeated (the page links to kliently.in/pricing), and neither is the partner agency's name, which kliently.in does publish. Use only screenshots that show sample data.
 - Partner names stay off the site: Sai World Travels, Tramily, Dream Vista and Sumit Saluja. Kliently is "built inside a working travel agency". The hidden "Partner" slot in team.ts must stay `pending`.
 - The site's positioning is general (any industry), not travel-only; travel work appears as proof.
 - Copy for buyers abroad keeps India-specific terms where both audiences read them (e.g. "Tally, QuickBooks, Xero or Sage").
@@ -28,7 +29,7 @@ Components: src/components/international/{TrustBlock,TimeZones,Faq}.tsx and src/
 
 ## Known gotchas
 - `main :is(h1, h2, …)` in scenes.css sets headings deep blue with specificity (0,1,1); a heading on a dark panel needs a two-class selector to turn white.
-- next/image only serves local paths listed in next.config.ts `images.localPatterns` (/api/media/file/** and /team/**). A new folder of local images needs adding there.
+- next/image only serves local paths listed in next.config.ts `images.localPatterns` (/api/media/file/**, /team/** and /products/**). A new folder of local images needs adding there.
 - SplitHeading draws headings in on scroll; screenshots taken mid-animation show partial text.
 - The time-zone rows are hand-derived from 08:00–02:00 IST (UTC+5:30, no daylight saving).
 - The office is 908 International Wealth Center (confirmed 2026-12-21; known-issues.md ISSUE-006).
